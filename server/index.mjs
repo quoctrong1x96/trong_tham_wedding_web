@@ -27,13 +27,16 @@ export async function createWeddingServer({ storageDir = path.join(root, 'server
     // A corrupt journal must be repaired from backup rather than silently losing entries.
     for (const line of source.split('\n').filter(Boolean)) records.push(JSON.parse(line));
   } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const visitors = new Set(records.filter(record => record.kind === 'visit').map(record => record.visitor));
   let writing = Promise.resolve();
   function append(record) {
     const task = writing.then(async () => {
+      if (record.kind === 'visit' && visitors.has(record.visitor)) return;
       const handle = await open(journal, 'a', 0o600);
       try { await handle.writeFile(JSON.stringify(record) + '\n', 'utf8'); await handle.sync(); }
       finally { await handle.close(); }
       records.push(record);
+      if (record.kind === 'visit') visitors.add(record.visitor);
     });
     writing = task.catch(() => {});
     return task;
@@ -90,6 +93,10 @@ export async function createWeddingServer({ storageDir = path.join(root, 'server
         const visitor = text(input.visitor, 80);
         if (!/^[a-zA-Z0-9-]{16,80}$/.test(visitor)) throw fail(400, 'Mã trình duyệt không hợp lệ.');
         const record = { id: randomUUID(), side, visitor, createdAt: new Date().toISOString(), kind: input.kind };
+        if (input.kind === 'visit') {
+          await append(record);
+          return json(200, { count: 200 + visitors.size });
+        }
         if (input.kind === 'reaction') {
           if (!(input.target === 'wedding' || photos.has(input.target)) || !emojis.has(input.emoji) || typeof input.active !== 'boolean') throw fail(400, 'Cảm xúc không hợp lệ.');
           Object.assign(record, { target: input.target, emoji: input.emoji, active: input.active });

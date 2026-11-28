@@ -31,8 +31,8 @@
     document.getElementById('language').hidden = step === 1;
     document.getElementById('language').value = state.lang;
     document.getElementById('footer-copy').textContent = c.footer;
-    const photos = ['story-portrait', 'story-couple', 'gallery-1', 'hero'];
-    const photo = document.getElementById('step-photo'); photo.src = `assets/images/pre-wedding/${photos[step - 1]}.jpg`;
+    const photos = ['couple-welcome', 'couple-bride', 'couple-journey', 'couple-groom'];
+    const photo = document.getElementById('step-photo'); photo.src = `assets/images/album/${photos[step - 1]}.jpg`;
     // Keep both faces in the short mobile photo strip for each composition.
     photo.style.objectPosition = ['50% 46%', '50% 18%', '50% 13%', '50% 52%'][step - 1];
     document.querySelectorAll('.step-progress span').forEach((element, index) => element.classList.toggle('active', index < step));

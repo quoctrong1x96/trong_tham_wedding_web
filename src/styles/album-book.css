@@ -1,0 +1,70 @@
+.album-book { margin: 36px auto 60px; max-width: 860px; text-align: center; }
+.book-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1500px;
+}
+.book-paper {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 8px 0 -3px #e0d7c4, 0 13px 0 -5px #99836d, 0 22px 32px #30221945;
+  background: #f4eddf;
+  border-radius: 3px;
+}
+.book-stage[data-cover] .book-paper {
+  width: 50%;
+  box-shadow: 3px 3px 0 #d0c2aa, 6px 6px 0 #f4eddf, 9px 9px 0 #c4b397,
+    12px 12px 0 #655344, 17px 25px 28px #30221955;
+}
+.book-image { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.book-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 48%, #21160826 50%, #fff2 51%, transparent 52%);
+  pointer-events: none;
+}
+.book-stage[data-cover] .book-paper::after {
+  background: linear-gradient(90deg, #20150d69, #22130e20 2%, transparent 5%);
+}
+.book-turn {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  perspective: 1500px;
+  pointer-events: none;
+}
+.book-half, .book-leaf { position: absolute; top: 0; width: 50%; height: 100%; }
+.book-left { left: 0; transform-origin: right center; }
+.book-right { right: 0; transform-origin: left center; }
+.book-leaf { z-index: 1; transform-style: preserve-3d; }
+.book-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.book-half, .book-face { background-size: 200% 100%; background-repeat: no-repeat; }
+.book-reverse { transform: rotateY(180deg); }
+.book-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 30px auto 0;
+  max-width: 490px;
+}
+.book-controls button { justify-self: center; min-height: 44px; white-space: normal; }
+.book-controls button:disabled { opacity: .45; cursor: default; }
+.book-status { min-width: 4ch; font-size: .875rem; }
+.book-thanks { margin: 24px 0 0; color: var(--ink); font: italic clamp(1rem, 3vw, 1.4rem)/1.5 var(--serif); }
+.book-stage:focus-visible { outline: 2px solid var(--sage); outline-offset: 5px; }
+@media (max-width: 600px) {
+  .album-book { margin: 24px auto 44px; }
+  .book-controls { margin-top: 24px; gap: 6px; }
+  .book-controls button { padding-inline: 9px; }
+}

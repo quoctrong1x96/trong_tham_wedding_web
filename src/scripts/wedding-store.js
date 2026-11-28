@@ -31,6 +31,10 @@
       body: JSON.stringify({ id: wish.id, name: wish.name, message: wish.message, language: wish.lang }),
     });
   }
-  const loadWishes = () => request('wedding_wishes?select=id,name,message,created_at&order=created_at.desc&limit=50');
-  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes };
+  const loadWishes = ({ offset = 0, limit = 50 } = {}) =>
+    request(`wedding_wishes?select=id,name,message,created_at&order=created_at.desc,id.desc&limit=${limit}&offset=${offset}`);
+  const registerVisit = visitor => request('rpc/register_wedding_visit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_visitor: visitor }),
+  });
+  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes, registerVisit };
 })();

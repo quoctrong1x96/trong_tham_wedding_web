@@ -5,7 +5,7 @@ Website tiếp tục chạy trên GitHub Pages. Supabase lưu câu trả lời v
 ## Tạo và kết nối
 
 1. Đăng nhập [Supabase](https://supabase.com/dashboard), chọn New project, gói Free và khu vực gần Việt Nam. Tự đặt mật khẩu database; giữ mật khẩu riêng, không gửi vào chat và không đưa lên GitHub.
-2. Mở SQL Editor → New query, dán toàn bộ nội dung `database/supabase.sql` rồi Run. Script tạo hai bảng và quyền truy cập; không chứa dữ liệu khách.
+2. Mở SQL Editor → New query, dán toàn bộ nội dung `database/supabase.sql` rồi Run. Script tạo các bảng và quyền truy cập, bao gồm bộ đếm người truy cập. Với project Supabase đã thiết lập trước đó, chạy lại script để kích hoạt bộ đếm mà vẫn giữ dữ liệu hiện có.
 3. Trong phần Connect hoặc Project Settings → API/Data API, lấy **Project URL** dạng `https://xxxxx.supabase.co`. Trong API Keys lấy **Publishable key** dạng `sb_publishable_...`. Legacy `anon` key cũng được hỗ trợ. Không dùng `service_role`, `sb_secret_...`, mật khẩu hay chuỗi kết nối database.
 4. Sửa `src/scripts/site-config.js`:
 

@@ -8,7 +8,7 @@
   const languages = ['vi', 'en', 'zh-TW'];
   let lang = languages.includes(requested) ? requested : languages.includes(draft?.lang) ? draft.lang : 'vi';
   let currentPhoto = 0, photoTrigger, wishAttempt = null, sending = false, loadVersion = 0;
-  const photos = ['gallery-1', 'gallery-2', 'gallery-3', 'hero', 'story-portrait', 'story-couple'];
+  const photos = window.WEDDING_ALBUM;
   const c = () => copies[lang];
   const map = address => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -47,13 +47,13 @@
     document.getElementById('previous-photo').setAttribute('aria-label', c().previous);
     document.getElementById('next-photo').setAttribute('aria-label', c().next);
     document.getElementById('event-list').innerHTML = `<article class="event-detail"><h3>${escape(c().brideParty)}</h3><p class="event-date">${escape(data.brideDate.split('-').reverse().join('.'))}</p><p>${escape(date(data.brideDate))}<br />${escape(data.brideTime)} · ${escape(c().banquet)}</p><p>${escape(data.brideVenue)}</p><a href="${map(data.brideVenue)}" target="_blank" rel="noopener noreferrer">${escape(c().map)} ↗</a></article><article class="event-detail"><h3>${escape(c().groomParty)}</h3><p class="event-date">${escape(data.date.split('-').reverse().join('.'))}</p><p>${escape(date(data.date))}<br />${escape(data.ceremonyTime)} · ${escape(c().ceremony)}<br />${escape(data.receptionTime)} · ${escape(c().banquet)}</p><p>${escape(data.venue)}</p><a href="${map(data.venue)}" target="_blank" rel="noopener noreferrer">${escape(c().map)} ↗</a></article>`;
-    document.getElementById('album-grid').innerHTML = photos.map((photo, index) => `<button type="button" class="album-tile" data-photo="${index}" aria-label="${escape(c().photo)} ${index + 1}"><img src="assets/images/pre-wedding/${photo}.jpg" alt="${escape(c().photo)} ${index + 1} · ${escape(data.groom)} &amp; ${escape(data.bride)}" loading="lazy" /></button>`).join('');
+    document.getElementById('album-grid').innerHTML = photos.map((photo, index) => `<button type="button" class="album-tile" data-photo="${index}" aria-label="${escape(c().photo)} ${index + 1}"><img src="assets/images/album/thumbs/${photo}" alt="${escape(c().photo)} ${index + 1} · ${escape(data.groom)} &amp; ${escape(data.bride)}" loading="lazy" decoding="async" /></button>`).join('');
     document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click', () => { photoTrigger = button; currentPhoto = Number(button.dataset.photo); showPhoto(); document.getElementById('album-dialog').showModal(); }));
     if (document.getElementById('album-dialog').open) showPhoto();
     loadWishes();
   }
   function showPhoto() {
-    const image = document.getElementById('album-image'); image.src = `assets/images/pre-wedding/${photos[currentPhoto]}.jpg`; image.alt = `${c().photo} ${currentPhoto + 1} · ${data.groom} & ${data.bride}`;
+    const image = document.getElementById('album-image'); image.src = `assets/images/album/${photos[currentPhoto]}`; image.alt = `${c().photo} ${currentPhoto + 1} · ${data.groom} & ${data.bride}`;
     document.getElementById('photo-index').textContent = `${currentPhoto + 1} / ${photos.length}`;
   }
   const giftDialog = document.getElementById('gift-dialog');
@@ -103,24 +103,64 @@
   document.getElementById('next-photo').addEventListener('click', () => { currentPhoto = (currentPhoto + 1) % photos.length; showPhoto(); });
   dialog.addEventListener('keydown', event => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); currentPhoto = (currentPhoto + (event.key === 'ArrowRight' ? 1 : photos.length - 1)) % photos.length; showPhoto(); } });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
-  async function loadWishes() {
-    const version = ++loadVersion, list = document.getElementById('wish-list');
-    list.textContent = store.configured ? c().loadingWishes : c().wishesOffline;
+  const wishPageSize = 6;
+  const wishList = document.getElementById('wish-list');
+  const wishCount = document.getElementById('wish-count');
+  const wishListError = document.getElementById('wish-list-error');
+  const moreWishes = document.getElementById('more-wishes');
+  let wishOffset = 0;
+  const shownWishes = new Set();
+  async function loadWishes(append = false) {
+    const version = ++loadVersion;
+    wishListError.hidden = true;
+    if (!append) {
+      shownWishes.clear();
+      wishOffset = 0;
+      wishList.replaceChildren();
+      moreWishes.hidden = true;
+      wishCount.textContent = store.configured ? c().loadingWishes : c().wishesOffline;
+    }
     if (!store.configured) return;
+    moreWishes.disabled = true;
     try {
-      const wishes = await store.loadWishes(); if (version !== loadVersion) return;
-      if (!wishes.length) { list.textContent = c().emptyWishes; return; }
-      list.replaceChildren(...wishes.map(wish => {
+      const wishes = await store.loadWishes({ offset: wishOffset, limit: wishPageSize + 1 });
+      if (version !== loadVersion) return;
+      const page = wishes.slice(0, wishPageSize);
+      wishOffset += page.length;
+      const hasMore = wishes.length > wishPageSize;
+      const entries = page.filter(wish => !shownWishes.has(wish.id)).map(wish => {
+        shownWishes.add(wish.id);
         const article = document.createElement('article'); article.className = 'wish-entry';
         const name = document.createElement('strong'); name.textContent = wish.name;
         const time = document.createElement('time'); time.dateTime = wish.created_at;
         time.textContent = new Intl.DateTimeFormat(c().locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(wish.created_at));
         const message = document.createElement('p'); message.textContent = wish.message;
         article.append(name, time, message); return article;
-      }));
-    } catch { if (version === loadVersion) list.textContent = c().wishesOffline; }
+      });
+      wishList.append(...entries);
+      wishCount.textContent = shownWishes.size
+        ? (hasMore ? c().wishShowing : c().wishAllShown).replace('{count}', shownWishes.size)
+        : c().emptyWishes;
+      moreWishes.hidden = !hasMore;
+      if (append && entries.length) {
+        entries[0].tabIndex = -1;
+        entries[0].focus();
+      }
+    } catch {
+      if (version !== loadVersion) return;
+      if (!append) wishCount.textContent = '';
+      wishListError.textContent = c().wishLoadError;
+      wishListError.hidden = false;
+    } finally {
+      if (version === loadVersion) moreWishes.disabled = false;
+    }
   }
-  document.getElementById('refresh-wishes').addEventListener('click', async event => { event.currentTarget.disabled = true; try { await loadWishes(); } finally { document.getElementById('refresh-wishes').disabled = false; } });
+  moreWishes.addEventListener('click', () => loadWishes(true));
+  document.getElementById('refresh-wishes').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try { await loadWishes(); } finally { button.disabled = false; }
+  });
   document.getElementById('wish-form').addEventListener('submit', async event => {
     event.preventDefault(); if (sending) return;
     const form = event.currentTarget, name = document.getElementById('wish-name').value.trim(), message = document.getElementById('wish-message').value.trim(), status = document.getElementById('wish-status');
@@ -131,6 +171,7 @@
     const submitted = { ...wishAttempt };
     try {
       await store.saveWish(submitted); status.textContent = c().wishSaved;
+      window.dispatchEvent(new Event('wedding-wish-saved'));
       if (document.getElementById('wish-message').value.trim() === submitted.message) document.getElementById('wish-message').value = '';
       wishAttempt = null; await loadWishes();
     } catch { status.textContent = c().wishError; }

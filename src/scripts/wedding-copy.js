@@ -1,5 +1,7 @@
 window.WEDDING_COPY = {
   vi: {
+    wishBook: "Sổ lời chúc", wishMore: "Xem thêm lời chúc", wishShowing: "Đã hiển thị {count} lời chúc", wishAllShown: "Đã xem hết {count} lời chúc", wishLoadError: "Chưa tải được lời chúc. Vui lòng thử lại.",
+    bookOpen: "Mở album", bookPrev: "Trang trước", bookNext: "Trang tiếp", bookRestart: "Xem lại", bookFront: "Bìa trước", bookBack: "Bìa sau", bookThanks: "Cảm ơn quý khách đã dành thời gian xem album cưới của chúng mình.",
     locale: 'vi-VN', back: 'Quay lại', footer: 'Có bạn, ngày vui thêm trọn vẹn.', wedding: 'MỘT LỜI MỜI TỪ TRÁI TIM',
     hello: 'Hẹn gặp bạn,', groupQuestion: 'Bạn đến chung vui cùng ai?', groupIntro: 'Cho chúng mình biết bạn là đồng nghiệp hay bạn bè của cô dâu hoặc chú rể nhé.',
     groom: 'Chú rể', bride: 'Cô dâu', groomFriends: 'Đồng nghiệp / bạn bè của Trọng', brideFriends: 'Đồng nghiệp / bạn bè của Thắm',
@@ -17,6 +19,8 @@ window.WEDDING_COPY = {
     wishesTitle: 'Gửi chúng mình một lời thương.', wishesIntro: 'Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.', name: 'Tên của bạn', message: 'Lời chúc', namePlaceholder: 'Chúng mình gọi bạn là gì?', messagePlaceholder: 'Một lời chúc cho hành trình mới…', sendWish: 'Gửi lời chúc ♡', loadingWishes: 'Đang mở sổ lưu niệm…', emptyWishes: 'Hãy là người đầu tiên gửi một lời chúc nhé ♡', wishSaved: 'Đã lưu lời chúc. Cảm ơn bạn thật nhiều ♡', wishError: 'Chưa gửi được lời chúc. Nội dung vẫn ở đây để bạn thử lại.', wishesOffline: 'Sổ lời chúc chưa kết nối. Chúng mình chưa nhận được lời chúc mới.', refresh: 'Tải lại lời chúc', invalidName: 'Bạn nhập tên trước khi tiếp tục nhé. / Please enter your name. / 請先填寫姓名。',
   },
   en: {
+    wishBook: "Guestbook", wishMore: "Show more wishes", wishShowing: "Showing {count} wishes", wishAllShown: "All {count} wishes shown", wishLoadError: "Could not load wishes. Please try again.",
+    bookOpen: "Open album", bookPrev: "Previous page", bookNext: "Next page", bookRestart: "Start again", bookFront: "Front cover", bookBack: "Back cover", bookThanks: "Thank you for taking the time to look through our wedding album.",
     locale: 'en-GB', back: 'Back', footer: 'Our day is lovelier with you.', wedding: 'AN INVITATION FROM THE HEART',
     hello: 'See you soon,', groupQuestion: 'Whose guest are you?', groupIntro: 'Are you a colleague or a friend of the bride or the groom?',
     groom: 'The groom', bride: 'The bride', groomFriends: 'Trọng’s colleagues / friends', brideFriends: 'Thắm’s colleagues / friends',
@@ -34,6 +38,8 @@ window.WEDDING_COPY = {
     wishesTitle: 'Leave a little love.', wishesIntro: 'Your name and message will appear publicly in our guestbook.', name: 'Your name', message: 'Your wish', namePlaceholder: 'What should we call you?', messagePlaceholder: 'A wish for our new adventure…', sendWish: 'Send a wish ♡', loadingWishes: 'Opening our guestbook…', emptyWishes: 'Be the first to leave a little love ♡', wishSaved: 'Your wish is saved. Thank you so much ♡', wishError: 'Your wish was not sent. Your message is kept here so you can retry.', wishesOffline: 'Our guestbook is not connected yet. New wishes have not been received.', refresh: 'Refresh wishes', invalidName: 'Please enter your name.',
   },
   'zh-TW': {
+    wishBook: "祝福留言簿", wishMore: "查看更多祝福", wishShowing: "已顯示 {count} 則祝福", wishAllShown: "已顯示全部 {count} 則祝福", wishLoadError: "無法載入祝福，請再試一次。",
+    bookOpen: "打開相簿", bookPrev: "上一頁", bookNext: "下一頁", bookRestart: "重新翻閱", bookFront: "封面", bookBack: "封底", bookThanks: "感謝您撥冗欣賞我們的婚禮相簿。",
     locale: 'zh-TW', back: '返回', footer: '有你的祝福，幸福更加圓滿。', wedding: '一份來自心底的邀請',
     hello: '期待與你相見，', groupQuestion: '你是哪一方的親友呢？', groupIntro: '請告訴我們，你是新娘還是新郎的同事或朋友？',
     groom: '新郎的親友', bride: '新娘的親友', groomFriends: 'Trọng 的同事／朋友', brideFriends: 'Thắm 的同事／朋友',

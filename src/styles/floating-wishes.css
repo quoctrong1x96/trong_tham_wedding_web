@@ -1,0 +1,72 @@
+.floating-wishes {
+  position: fixed;
+  z-index: 14;
+  inset: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.floating-wish {
+  position: absolute;
+  left: var(--wish-x);
+  top: var(--wish-y);
+  translate: var(--wish-anchor) 0;
+  width: min(290px, 100%);
+  box-sizing: border-box;
+  border: 1px solid #eed0dc;
+  border-radius: 18px 18px 18px 5px;
+  padding: 12px 17px;
+  background: #fff7fa;
+  color: #512438;
+  box-shadow: 0 8px 24px #6c2e4230;
+  font: 0.875rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  animation: wedding-wish-rise var(--wish-duration) ease-out var(--wish-elapsed) both;
+}
+.floating-wish strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #9b325a;
+  font-size: .9375rem;
+}
+.floating-wish p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+}
+.floating-wish-heart {
+  position: absolute;
+  right: 5px;
+  top: -11px;
+  color: #bf4c79;
+  font-size: 20px;
+  animation: wedding-wish-heart var(--wish-duration) ease-out var(--wish-elapsed) both;
+}
+.floating-wish-heart:nth-of-type(2) { right: 27px; top: -6px; font-size: 17px; --heart-drift: -17px; }
+.floating-wish-heart:nth-of-type(3) { right: -7px; top: 0; font-size: 15px; --heart-drift: 23px; }
+@keyframes wedding-wish-rise {
+  0% { opacity: 0; transform: translate(0, 16px) scale(.94); }
+  9% { opacity: 1; transform: translate(3px, 0) scale(1); }
+  68% { opacity: 1; transform: translate(3px, max(-25px, -4svh)); }
+  100% { opacity: 0; transform: translate(0, max(-64px, -9svh)) scale(.98); }
+}
+@keyframes wedding-wish-heart {
+  0%, 6% { opacity: 0; transform: translate(0, 5px) scale(.7); }
+  22%, 65% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--heart-drift, 11px), -45px) rotate(17deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-wish, .floating-wish-heart { animation: none; }
+}
+@media (max-width: 600px) {
+  .floating-wish { width: min(225px, 100%); padding: 8px 11px; font-size: .8125rem; }
+  .floating-wish strong { font-size: .875rem; }
+  .floating-wish p { -webkit-line-clamp: 2; }
+}
+@media (max-height: 480px) {
+  .floating-wish { padding-block: 6px; }
+  .floating-wish p { -webkit-line-clamp: 1; }
+}

@@ -187,6 +187,7 @@ async function submit(form, note, payload, success) {
   const button = form.querySelector('[type=submit]'); button.disabled = true; note.textContent = 'Đang gửi…';
   try {
     await api('interactions', payload);
+    if (payload.kind === 'wish') window.dispatchEvent(new Event('wedding-wish-saved'));
     note.textContent = success; form.reset();
     // A read failure after a successful write must never encourage duplicate submissions.
     await refresh();

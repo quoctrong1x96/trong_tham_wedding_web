@@ -75,4 +75,11 @@ Copy-Item -LiteralPath (Join-Path $root 'public/assets/images') -Destination (Jo
 $musicDir = Join-Path $dist 'assets/music'
 New-Item -ItemType Directory -Force $musicDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $root 'Asset/music/Beo_dat_may_troi.mp3') -Destination $musicDir -Force
+$albumSources = Join-Path $root 'Asset/pre-wedding'
+$bookSources = Join-Path $root 'Asset/wedding-album'
+if ((Test-Path -LiteralPath $albumSources) -and (Test-Path -LiteralPath $bookSources)) {
+    & (Join-Path $PSScriptRoot 'build-album.ps1') -Source $albumSources -Dist $dist -BookSource $bookSources
+} else {
+    Copy-Item -LiteralPath (Join-Path $root 'public/assets/js/album-photos.js') -Destination (Join-Path $dist 'assets/js/album-photos.js') -Force
+}
 Write-Host 'Built dist/: index.html, nha-gai.html, nha-trai.html and assets.'

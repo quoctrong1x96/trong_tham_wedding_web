@@ -6,14 +6,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/welcome.css" /><link rel="stylesheet" href="assets/css/details.css" />
-<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js" defer></script><script src="assets/js/wedding-store.js" defer></script><script src="assets/js/details.js" defer></script>
+<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js" defer></script><script src="assets/js/wedding-store.js" defer></script><link rel="stylesheet" href="assets/css/visitor-count.css" /><script src="assets/js/visitor-count.js" defer></script><link rel="stylesheet" href="assets/css/floating-wishes.css" /><script src="assets/js/floating-wishes.js" defer></script><script src="assets/js/album-photos.js" defer></script><link rel="stylesheet" href="assets/css/album-book.css" /><script src="assets/js/album-book.js" defer></script><script src="assets/js/details.js" defer></script>
 <link rel="stylesheet" href="assets/css/wedding-theme.css" /><script src="assets/js/music.js" defer></script></head><body class="details-page">
 <header class="details-header"><a class="wordmark" href="index.html"><span class="groom-name">TRỌNG</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">THẮM</span></a><nav aria-label="Wedding navigation"><a href="#wishes" data-copy="navWishes">Lời chúc</a><a href="#events" data-copy="navEvents">Ngày vui</a><a href="#album" data-copy="navAlbum">Album</a></nav><select id="details-language" aria-label="Ngôn ngữ / Language / 語言"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh-TW">繁體中文</option></select></header>
 <main>
-<section class="details-hero"><img src="assets/images/pre-wedding/hero.jpg" alt="{{groom_name}} và {{bride_name}}" fetchpriority="high" /><div><p class="eyebrow" data-copy="wedding">MỘT LỜI MỜI TỪ TRÁI TIM</p><h1><span class="groom-name">{{groom_name}}</span><em class="heart-beat" aria-hidden="true">♥</em><span class="bride-name">{{bride_name}}</span></h1><p data-copy="detailsIntro">Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.</p><div id="guest-action" class="guest-action"></div></div></section>
-<section class="detail-section" id="wishes"><p class="eyebrow">01 / <span data-copy="navWishes">Lời chúc</span></p><h2 data-copy="wishesTitle">Gửi chúng mình một lời thương.</h2><p class="detail-note" data-copy="wishesIntro">Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.</p><div class="wishes-layout"><form id="wish-form"><label for="wish-name" data-copy="name">Tên của bạn</label><input id="wish-name" name="name" required maxlength="100" autocomplete="name" /><label for="wish-message" data-copy="message">Lời chúc</label><textarea id="wish-message" name="message" rows="5" required maxlength="1000"></textarea><button type="submit" class="primary" data-copy="sendWish">Gửi lời chúc ♡</button><p id="wish-status" role="status" aria-live="polite" class="detail-note"></p></form><div><div id="wish-list" class="wish-list" aria-live="polite"></div><button type="button" id="refresh-wishes" class="retry-button" data-copy="refresh">Tải lại lời chúc</button></div></div></section>
+<section class="details-hero"><img src="assets/images/album/couple-details.jpg" alt="{{groom_name}} và {{bride_name}}" fetchpriority="high" /><div><p class="eyebrow" data-copy="wedding">MỘT LỜI MỜI TỪ TRÁI TIM</p><h1><span class="groom-name">{{groom_name}}</span><em class="heart-beat" aria-hidden="true">♥</em><span class="bride-name">{{bride_name}}</span></h1><p data-copy="detailsIntro">Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.</p><div id="guest-action" class="guest-action"></div></div></section>
+<section class="detail-section" id="wishes"><p class="eyebrow">01 / <span data-copy="navWishes">Lời chúc</span></p><h2 data-copy="wishesTitle">Gửi chúng mình một lời thương.</h2><p class="detail-note" data-copy="wishesIntro">Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.</p><div class="wishes-layout"><section class="wishes-panel" aria-labelledby="wish-book-title">
+  <h3 id="wish-book-title" data-copy="wishBook">Sổ lời chúc</h3>
+  <p id="wish-count" class="detail-note" role="status"></p>
+  <div id="wish-list" class="wish-list"></div>
+  <div class="wish-actions">
+    <button type="button" id="more-wishes" class="outline-link" aria-controls="wish-list" hidden data-copy="wishMore">Xem thêm lời chúc</button>
+    <button type="button" id="refresh-wishes" class="retry-button" data-copy="refresh">Tải lại lời chúc</button>
+  </div>
+  <p id="wish-list-error" class="detail-note" role="status" hidden></p>
+</section><form id="wish-form"><label for="wish-name" data-copy="name">Tên của bạn</label><input id="wish-name" name="name" required maxlength="100" autocomplete="name" /><label for="wish-message" data-copy="message">Lời chúc</label><textarea id="wish-message" name="message" rows="5" required maxlength="1000"></textarea><button type="submit" class="primary" data-copy="sendWish">Gửi lời chúc ♡</button><p id="wish-status" role="status" aria-live="polite" class="detail-note"></p></form></div></section>
 <section class="detail-section" id="events"><p class="eyebrow">02 / <span data-copy="navEvents">Ngày vui</span></p><h2 data-copy="eventTitle">Hẹn bạn ngày hạnh phúc.</h2><div id="event-list" class="event-list"></div><p class="detail-note" data-copy="timeZone"></p></section>
-<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">03 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2><p class="detail-note" data-copy="albumIntro">Chạm vào ảnh để xem lớn hơn.</p><div id="album-grid" class="album-grid"></div></div></section>
+<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">03 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2><div class="album-book" id="album-book">
+  <button class="book-stage" type="button" data-cover>
+    <span class="book-paper"><img class="book-image" src="assets/images/album/book/front.jpg" alt="" /></span>
+  </button>
+  <div class="book-controls">
+    <button class="outline-link" type="button" data-book-prev disabled data-copy="bookPrev">Trang trước</button>
+    <span class="book-status" aria-live="polite"></span>
+    <button class="outline-link" type="button" data-book-next>Mở album</button>
+  </div>
+  <p class="book-thanks" data-copy="bookThanks" hidden>Cảm ơn quý khách đã dành thời gian xem album cưới của chúng mình.</p>
+</div><p class="detail-note" data-copy="albumIntro">Chạm vào ảnh để xem lớn hơn.</p><div id="album-grid" class="album-grid"></div></div></section>
 </main><footer class="details-footer"><span class="groom-name">Trọng</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">Thắm</span> · 2026 <p data-copy="footer">Có bạn, ngày vui thêm trọn vẹn.</p></footer>
 <dialog id="album-dialog"><button id="close-album" class="close-album" type="button" aria-label="Đóng ảnh">×</button><img id="album-image" alt="" /><div class="album-controls"><button id="previous-photo" type="button">←</button><span id="photo-index"></span><button id="next-photo" type="button">→</button></div></dialog>
 <dialog id="gift-dialog" aria-labelledby="gift-title">
@@ -21,9 +40,10 @@
   <h2 id="gift-title" data-copy="gift">Gửi quà chúc phúc</h2>
   <img class="gift-bank" src="assets/images/gift/vietcombank-logo.png" alt="Vietcombank" />
   <dl class="gift-account">
-    <div><dt data-copy="accountNumber">Số tài khoản</dt><dd>0949412112</dd></div>
-    <div><dt data-copy="accountHolder">Chủ tài khoản</dt><dd>Bùi Quốc Trọng</dd></div>
+    <div><dt data-copy="accountNumber">Số tài khoản</dt><dd>1041914046</dd></div>
+    <div><dt data-copy="accountHolder">Chủ tài khoản</dt><dd>Nguyễn Thị Phương Hồng Thắm</dd></div>
   </dl>
+  <p>Vợ em đại diện cho cả chú rể ạ</p>
   <img id="gift-qr" class="gift-qr" src="assets/images/gift/vietcombank-qr.svg" width="224" height="224" alt="Quét mã VietQR để chuyển khoản" />
   <img class="gift-groom" src="assets/images/gift/groom-chibi.png" width="86" height="96" alt="" />
 </dialog>

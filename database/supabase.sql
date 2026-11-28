@@ -62,5 +62,29 @@ drop policy if exists "Visitors may leave a wish" on public.wedding_wishes;
 create policy "Visitors may leave a wish" on public.wedding_wishes
   for insert to anon, authenticated with check (true);
 
+create table if not exists public.wedding_visitors (
+  id uuid primary key
+);
+alter table public.wedding_visitors enable row level security;
+revoke all on public.wedding_visitors from public, anon, authenticated;
+
+create or replace function public.register_wedding_visit(p_visitor uuid)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  total bigint;
+begin
+  insert into public.wedding_visitors (id) values (p_visitor)
+  on conflict (id) do nothing;
+  select 200 + count(*) into total from public.wedding_visitors;
+  return total;
+end;
+$$;
+revoke all on function public.register_wedding_visit(uuid) from public;
+grant execute on function public.register_wedding_visit(uuid) to anon, authenticated;
+
 notify pgrst, 'reload schema';
 commit;
