@@ -1,5 +1,15 @@
 # Website thiệp cưới
 
+## Đếm người truy cập
+
+Nhãn góc dưới hiển thị số trình duyệt đã truy cập toàn bộ website. Một trình duyệt chỉ được tính một lần dù tải lại hay chuyển giữa các trang. Đổi thiết bị, trình duyệt hoặc xóa dữ liệu trình duyệt có thể được tính là khách mới. Đây không phải số người đang online và không cộng sẵn 200.
+
+- Bản Node.js: ghi lượt truy cập vào `server/storage/interactions.jsonl`, giữ số đếm sau khi khởi động lại.
+- Bản HTML trên GitHub Pages: dùng Supabase đã cấu hình trong `site-config.js`. Chạy nội dung `database/visitor-count.sql` trong SQL Editor của dự án Supabase để cập nhật bộ đếm đang triển khai, rồi đăng bản `dist/` mới. Script giữ nguyên các lượt đã ghi nhận.
+- Khi mất kết nối hoặc mở trực tiếp file HTML, nhãn được ẩn thay vì hiển thị số giả. Website thử lại khi có mạng hoặc khi quay lại tab.
+
+Đã chuẩn bị mã SQL; việc cập nhật cơ sở dữ liệu Supabase thực tế cần được thực hiện trên dự án của bạn.
+
 Luồng mới ưu tiên điện thoại: `index.html` hỏi tên → ngôn ngữ Việt/Anh/Hoa phồn thể → nhóm cô dâu/chú rể → phương tiện → địa điểm đón và nhóm Zalo. Trang `details.html` có thông tin hai ngày cưới, album và lời chúc theo ngôn ngữ đã chọn. Lịch xe ngày 13/12/2026 lấy từ tài liệu gia đình: điểm 01 dành cho nhóm chú rể, điểm 02 dành cho nhóm cô dâu.
 
 **Kết nối database:** xem [hướng dẫn Supabase](docs/SUPABASE-SETUP.md) và chạy [SQL tạo bảng](database/supabase.sql). Khi chưa cấu hình `src/scripts/site-config.js`, website vẫn xem được nhưng chưa gửi câu trả lời/lời chúc cho gia đình. Bản cập nhật không đưa dữ liệu khách vào kho GitHub.

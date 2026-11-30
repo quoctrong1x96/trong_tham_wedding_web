@@ -95,7 +95,7 @@ export async function createWeddingServer({ storageDir = path.join(root, 'server
         const record = { id: randomUUID(), side, visitor, createdAt: new Date().toISOString(), kind: input.kind };
         if (input.kind === 'visit') {
           await append(record);
-          return json(200, { count: 200 + visitors.size });
+          return json(200, { count: visitors.size });
         }
         if (input.kind === 'reaction') {
           if (!(input.target === 'wedding' || photos.has(input.target)) || !emojis.has(input.emoji) || typeof input.active !== 'boolean') throw fail(400, 'Cảm xúc không hợp lệ.');

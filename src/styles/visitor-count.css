@@ -17,6 +17,7 @@
   pointer-events: none;
 }
 .visitor-count > [aria-hidden] { font-size: .95rem; }
+.visitor-count[hidden] { display: none; }
 body:not(.welcome-page) .music-widget { bottom: calc(43px + env(safe-area-inset-bottom)); }
 @media (max-width: 760px) {
   [data-invitation] .visitor-count { bottom: calc(62px + env(safe-area-inset-bottom)); }

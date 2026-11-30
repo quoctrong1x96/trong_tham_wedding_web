@@ -1,17 +1,22 @@
 (() => {
   const visitorKey = 'wedding-count-visitor';
-  const countKey = 'wedding-visitor-count';
   const store = window.WeddingStore;
   let visitor;
-  let count = 201;
+  let count = null;
+  let pending = false;
   try {
     visitor = localStorage.getItem(visitorKey);
-    const cached = Number(sessionStorage.getItem(countKey));
-    if (Number.isSafeInteger(cached) && cached >= 201) count = cached;
   } catch {}
+  if (!/^[a-f0-9-]{36}$/i.test(visitor || '')) {
+    try { visitor = sessionStorage.getItem(visitorKey); } catch {}
+  }
+  if (!/^[a-f0-9-]{36}$/i.test(visitor || '')) visitor = store?.uuid?.() || crypto.randomUUID();
+  try { localStorage.setItem(visitorKey, visitor); } catch {}
+  try { sessionStorage.setItem(visitorKey, visitor); } catch {}
 
   const badge = document.createElement('div');
   badge.className = 'visitor-count';
+  badge.hidden = true;
   const icon = document.createElement('span');
   icon.setAttribute('aria-hidden', 'true');
   icon.textContent = '♡';
@@ -20,38 +25,42 @@
   document.body.append(badge);
 
   function render() {
+    if (count === null) return;
     const lang = document.documentElement.lang || 'vi';
     const value = new Intl.NumberFormat(lang).format(count);
     label.textContent = lang === 'en' ? value + ' visitors'
       : lang === 'zh-TW' ? value + ' 位訪客' : value + ' người truy cập';
+    badge.hidden = false;
+    badge.title = lang === 'en' ? 'Unique browsers recorded across this website'
+      : lang === 'zh-TW' ? '本網站記錄的不重複瀏覽器數量' : 'Số trình duyệt đã truy cập toàn bộ website; tải lại trang không tăng số đếm';
   }
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   async function update() {
+    if (pending || location.protocol === 'file:') return;
+    pending = true;
     try {
-      if (!/^[a-f0-9-]{36}$/i.test(visitor || '')) {
-        visitor = store.uuid();
-        localStorage.setItem(visitorKey, visitor);
-      }
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
       let total;
-      if (local) {
+      if (local || !store?.configured) {
         const response = await fetch('api/interactions?side=groom', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kind: 'visit', visitor }), signal: AbortSignal.timeout(5000),
+          body: JSON.stringify({ kind: 'visit', visitor }), signal: AbortSignal.timeout(10000), cache: 'no-store',
         });
-        if (!response.ok) return;
+        if (!response.ok) throw new Error('Visitor counter unavailable');
         total = (await response.json()).count;
       } else if (store.configured) {
         total = await store.registerVisit(visitor);
       }
-      if (!Number.isSafeInteger(total) || total < 201) return;
-      count = Math.max(count, total);
+      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visitor count');
+      count = total;
       render();
-      sessionStorage.setItem(countKey, String(count));
-    } catch {}
+    } catch { badge.hidden = true; }
+    finally { pending = false; }
   }
   update();
   window.addEventListener('pageshow', event => { if (event.persisted) update(); });
+  window.addEventListener('online', update);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
 })();

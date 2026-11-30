@@ -18,6 +18,11 @@ export async function verifyServer() {
   const post = async (payload, headers = {}) => fetch(`${base}/api/interactions?side=bride`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ visitor, ...payload }) });
   const get = async (side = 'bride') => (await fetch(`${base}/api/state?side=${side}&visitor=${visitor}`)).json();
   try {
+    const visit = id => fetch(`${base}/api/interactions?side=groom`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'visit', visitor: id }) }).then(response => response.json());
+    assert.equal((await visit(visitor)).count, 1, 'first visitor starts at one');
+    const repeatVisits = await Promise.all(Array.from({ length: 8 }, () => visit(visitor)));
+    assert.ok(repeatVisits.every(result => result.count === 1), 'reloads and parallel tabs count once');
+    assert.equal((await visit('another-visitor-123456789')).count, 2);
     assert.equal((await fetch(base)).status, 200);
     assert.equal((await post({ kind: 'wish', name: 'Bạn, "A"', message: '<script>alert(1)</script> Chúc phúc 🎉' })).status, 201);
     assert.equal((await post({ kind: 'comment', target: 'gallery-1', name: 'Khách', message: 'Ảnh đẹp quá!' })).status, 201);
@@ -44,6 +49,7 @@ export async function verifyServer() {
     assert.equal(journal.some(row => row.kind === 'rsvp' && row.phone === '0901234567'), true);
     assert.equal(journal.some(row => row.kind === 'message' && row.message === 'Tin nhắn bí mật'), true);
     await close(); base = await start();
+    assert.equal((await visit(visitor)).count, 2, 'count persists after restarting');
     assert.deepEqual(await get(), before, 'restarting server preserves guestbook and likes');
     return 'PASS: persistence after restart, concurrent writes, toggles, private data, validation, origin and path isolation.';
   } finally {

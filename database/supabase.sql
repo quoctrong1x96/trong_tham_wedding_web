@@ -77,9 +77,10 @@ as $$
 declare
   total bigint;
 begin
+  if p_visitor is null then raise exception 'Visitor ID is required'; end if;
   insert into public.wedding_visitors (id) values (p_visitor)
   on conflict (id) do nothing;
-  select 200 + count(*) into total from public.wedding_visitors;
+  select count(*) into total from public.wedding_visitors;
   return total;
 end;
 $$;
