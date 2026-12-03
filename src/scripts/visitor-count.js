@@ -7,10 +7,10 @@
   try {
     visitor = localStorage.getItem(visitorKey);
   } catch {}
-  if (!/^[a-f0-9-]{36}$/i.test(visitor || '')) {
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(visitor || '')) {
     try { visitor = sessionStorage.getItem(visitorKey); } catch {}
   }
-  if (!/^[a-f0-9-]{36}$/i.test(visitor || '')) visitor = store?.uuid?.() || crypto.randomUUID();
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(visitor || '')) visitor = store?.uuid?.() || crypto.randomUUID();
   try { localStorage.setItem(visitorKey, visitor); } catch {}
   try { sessionStorage.setItem(visitorKey, visitor); } catch {}
 
@@ -56,7 +56,7 @@
       if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visitor count');
       count = total;
       render();
-    } catch { badge.hidden = true; }
+    } catch { badge.hidden = count === null; }
     finally { pending = false; }
   }
   update();
