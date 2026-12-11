@@ -68,7 +68,7 @@ export async function verifyWelcome() {
     assert.ok(h.el('step-content').innerHTML.includes(h.context.WEDDING_COPY[lang].groupQuestion));
     h.clickChoice(group); assert.equal(h.el('step-content').dataset.step, 3);
     const travelChoices = h.el('step-content').innerHTML;
-    assert.ok(travelChoices.includes(`href="details.html?lang=${lang}"`));
+    assert.ok(travelChoices.includes('data-choice="online"'));
     assert.ok(travelChoices.includes(h.context.WEDDING_COPY[lang].online));
     assert.equal(h.calls.length, 0);
     h.clickChoice(transport); await tick();
@@ -89,12 +89,38 @@ export async function verifyWelcome() {
     assert.ok(!h.calls[0].options.headers.Authorization, 'Publishable key is not sent as a user JWT');
     branches++;
   }
-  const online = harness();
-  online.start('en');
-  online.clickChoice('bride');
-  online.el('online-choice').handlers.click();
-  assert.equal(JSON.parse(online.storage.get('wedding-welcome')).transport, 'online');
-  assert.equal(online.calls.length, 0, 'Online wishes do not submit a travel RSVP');
+  for (const lang of ['vi', 'en', 'zh-TW']) for (const group of ['groom', 'bride']) {
+    const online = harness(); online.start(lang); online.clickChoice(group);
+    online.clickChoice('online');
+    assert.equal(online.el('save-note').dataset.state, 'saving');
+    await tick();
+    assert.equal(online.calls.length, 1, 'An explicit decline submits exactly one RSVP');
+    const payload = online.calls[0].body;
+    assert.equal(payload.transport, 'online');
+    assert.equal(payload.pickup_point, null);
+    assert.equal(payload.guest_group, group);
+    assert.equal(payload.language, lang);
+    assert.equal(payload.event_date, '2026-12-13');
+    assert.equal(online.el('save-note').dataset.state, 'saved');
+    assert.ok(online.el('step-content').innerHTML.includes('href="details.html?lang=' + lang + '"'));
+    assert.ok(!online.el('step-content').innerHTML.includes('group-link'));
+    const savedDraft = JSON.parse(online.storage.get('wedding-welcome'));
+    assert.equal(harness({ draft: savedDraft }).calls.length, 0);
+    branches++;
+  }
+  const old = harness({ draft: { name: 'Guest', lang: 'en', group: 'bride', transport: 'online' } });
+  assert.equal(old.el('step-content').dataset.step, 3);
+  assert.equal(old.calls.length, 0, 'Historic drafts are not backfilled');
+  const failedDecline = harness({ fail: true });
+  failedDecline.start('en'); failedDecline.clickChoice('bride'); failedDecline.clickChoice('online'); await tick();
+  assert.equal(failedDecline.el('save-note').dataset.state, 'error');
+  await failedDecline.el('retry').handlers.click();
+  assert.equal(failedDecline.calls[0].body.id, failedDecline.calls[1].body.id);
+  assert.equal(failedDecline.el('online-details').hidden, false);
+  failedDecline.el('back').handlers.click();
+  failedDecline.clickChoice('self');
+  assert.notEqual(failedDecline.calls[1].body.id, failedDecline.calls[2].body.id);
+  assert.equal(failedDecline.calls[2].body.transport, 'self');
   const offline = harness({ fail: true }); offline.start('en'); offline.clickChoice('bride'); offline.clickChoice('shuttle'); await tick();
   assert.equal(offline.el('save-note').dataset.state, 'error');
   const failedId = offline.calls[0].body.id;

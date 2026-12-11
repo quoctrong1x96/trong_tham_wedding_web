@@ -7,12 +7,12 @@ create table if not exists public.guest_responses (
   name text not null check (char_length(btrim(name)) between 1 and 100),
   language text not null check (language in ('vi', 'en', 'zh-TW')),
   guest_group text not null check (guest_group in ('groom', 'bride')),
-  transport text not null check (transport in ('self', 'shuttle')),
+  transport text not null check (transport in ('self', 'shuttle', 'online')),
   pickup_point smallint,
   event_date date not null,
   created_at timestamptz not null default now(),
   constraint pickup_matches_group check (
-    (transport = 'self' and pickup_point is null) or
+    (transport in ('self', 'online') and pickup_point is null) or
     (transport = 'shuttle' and pickup_point is not null and
       ((guest_group = 'groom' and pickup_point = 1) or (guest_group = 'bride' and pickup_point = 2)))
   )
