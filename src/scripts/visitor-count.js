@@ -1,4 +1,6 @@
 (() => {
+  // Owner-provided total from before browser tracking began. Display only.
+  const historicalVisitBaseline = 300;
   const visitorKey = 'wedding-count-visitor';
   const store = window.WeddingStore;
   let visitor;
@@ -27,12 +29,12 @@
   function render() {
     if (count === null) return;
     const lang = document.documentElement.lang || 'vi';
-    const value = new Intl.NumberFormat(lang).format(count);
+    const value = new Intl.NumberFormat(lang).format(historicalVisitBaseline + count);
     label.textContent = lang === 'en' ? value + ' visitors'
       : lang === 'zh-TW' ? value + ' 位訪客' : value + ' người truy cập';
     badge.hidden = false;
-    badge.title = lang === 'en' ? 'Unique browsers recorded across this website'
-      : lang === 'zh-TW' ? '本網站記錄的不重複瀏覽器數量' : 'Số trình duyệt đã truy cập toàn bộ website; tải lại trang không tăng số đếm';
+    badge.title = lang === 'en' ? '300 historical visits, plus unique browsers recorded since tracking began'
+      : lang === 'zh-TW' ? '包含啟用計數前的 300 次瀏覽，以及啟用後記錄的不重複瀏覽器' : '300 lượt trước khi bật bộ đếm, cộng số trình duyệt được ghi nhận từ khi bật bộ đếm';
   }
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -53,7 +55,7 @@
       } else if (store.configured) {
         total = await store.registerVisit(visitor);
       }
-      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visitor count');
+      if (!Number.isSafeInteger(total) || total < 0 || total > Number.MAX_SAFE_INTEGER - historicalVisitBaseline) throw new Error('Invalid visitor count');
       count = total;
       render();
     } catch { badge.hidden = count === null; }

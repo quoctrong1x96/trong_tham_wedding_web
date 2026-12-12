@@ -2,7 +2,7 @@
 
 ## Đếm người truy cập
 
-Nhãn góc dưới hiển thị số trình duyệt đã truy cập toàn bộ website. Một trình duyệt chỉ được tính một lần dù tải lại hay chuyển giữa các trang. Đổi thiết bị, trình duyệt hoặc xóa dữ liệu trình duyệt có thể được tính là khách mới. Đây không phải số người đang online và không cộng sẵn 200.
+Nhãn góc dưới hiển thị số trình duyệt đã truy cập toàn bộ website. Một trình duyệt chỉ được tính một lần dù tải lại hay chuyển giữa các trang. Đổi thiết bị, trình duyệt hoặc xóa dữ liệu trình duyệt có thể được tính là khách mới. Số hiển thị = 300 lượt truy cập trước khi bắt đầu đếm (mốc do chủ website cung cấp) + số trình duyệt bộ đếm ghi nhận từ đó. Mốc 300 chỉ được cộng khi hiển thị, không ghi thêm bản ghi vào cơ sở dữ liệu. Đây không phải số người đang online hay số người duy nhất.
 
 - Bản Node.js: ghi lượt truy cập vào `server/storage/interactions.jsonl`, giữ số đếm sau khi khởi động lại.
 - Bản HTML trên GitHub Pages: dùng Supabase đã cấu hình trong `site-config.js`. Chạy nội dung `database/visitor-count.sql` trong SQL Editor của dự án Supabase để cập nhật bộ đếm đang triển khai, rồi đăng bản `dist/` mới. Script giữ nguyên các lượt đã ghi nhận.

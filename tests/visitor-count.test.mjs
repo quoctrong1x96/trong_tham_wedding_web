@@ -28,15 +28,20 @@ export async function verifyVisitorCount() {
   }
   const first = await load();
   assert.equal(first.badge.hidden, false);
-  assert.equal(first.badge.children[1].textContent, '7 người truy cập');
+  assert.equal(first.badge.children[1].textContent, '307 người truy cập');
+  assert.match(first.badge.title, /300 lượt trước khi bật bộ đếm/);
+  const zero = await load({ total: 0 });
+  assert.equal(zero.badge.children[1].textContent, '300 người truy cập');
   const second = await load();
   assert.equal(second.calls[0].visitor, first.calls[0].visitor, 'same identity after navigation');
-  second.changeLanguage('en'); assert.equal(second.badge.children[1].textContent, '7 visitors');
-  second.changeLanguage('zh-TW'); assert.equal(second.badge.children[1].textContent, '7 位訪客');
+  second.changeLanguage('en'); assert.equal(second.badge.children[1].textContent, '307 visitors');
+  second.changeLanguage('zh-TW'); assert.equal(second.badge.children[1].textContent, '307 位訪客');
   const offline = await load({ fail: true }); assert.equal(offline.badge.hidden, true, 'no invented number while offline');
   const invalid = await load({ total: '7' }); assert.equal(invalid.badge.hidden, true);
+  const overflow = await load({ total: Number.MAX_SAFE_INTEGER });
+  assert.equal(overflow.badge.hidden, true, 'do not show overflow when adding the historical baseline');
   const local = await load({ hostname: 'localhost', protocol: 'http:', total: 1 });
-  assert.equal(local.calls[0].backend, 'node'); assert.equal(local.badge.children[1].textContent, '1 người truy cập');
+  assert.equal(local.calls[0].backend, 'node'); assert.equal(local.badge.children[1].textContent, '301 người truy cập');
   const nodeHosted = await load({ configured: false }); assert.equal(nodeHosted.calls[0].backend, 'node');
   const blocked = await load({ blocked: true }); const blockedAgain = await load({ blocked: true });
   assert.equal(blocked.calls[0].visitor, blockedAgain.calls[0].visitor, 'session fallback when local storage is blocked');
