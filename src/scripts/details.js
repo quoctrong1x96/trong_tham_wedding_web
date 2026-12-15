@@ -3,50 +3,21 @@
   const draft = store.readDraft();
   const params = new URLSearchParams(location.search);
   const requested = params.get('lang');
-  const hasGroup = ['groom', 'bride'].includes(draft?.group);
-  const mode = hasGroup ? draft.transport : null;
   const languages = ['vi', 'en', 'zh-TW'];
   let lang = languages.includes(requested) ? requested : languages.includes(draft?.lang) ? draft.lang : 'vi';
   let currentPhoto = 0, photoTrigger, wishAttempt = null, sending = false, loadVersion = 0;
   const photos = window.WEDDING_ALBUM;
   const c = () => copies[lang];
-  const map = address => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const date = value => new Intl.DateTimeFormat(c().locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(`${value}T12:00:00+07:00`));
-  const actionIcons = {
-    online: '<rect x="8" y="26" width="32" height="17" rx="2" fill="#fbd9e5"/><path d="M21 26h6v17h-6z" fill="#e991b1"/><g class="gift-box-lid"><path d="M24 19C4 18 15 4 24 19C33 4 44 18 24 19Z" fill="#f5b6cd"/><rect x="5" y="19" width="38" height="8" rx="2" fill="#f5b6cd"/><path d="M21 19h6v8h-6z" fill="#e991b1"/></g>',
-    self: '<path d="M38 20c0 10-14 22-14 22S10 30 10 20a14 14 0 1 1 28 0Z"/><circle cx="24" cy="20" r="5"/>',
-    shuttle: '<path d="M12 35H5V13a4 4 0 0 1 4-4h26a6 6 0 0 1 6 5l2 11v10h-6m-8 0H20M5 16h36M5 26h38M15 16v10m8-10v10m8-10v10"/><circle cx="16" cy="35" r="4"/><circle cx="33" cy="35" r="4"/>',
-  };
-  function renderGuestAction() {
-    const box = document.getElementById('guest-action');
-    if (!Object.hasOwn(actionIcons, mode)) return;
-    const kind = mode;
-    const label = kind === 'online' ? c().gift : kind === 'self' ? 'Google Maps ↗' : c().returnJourney + ' →';
-    const icon = `<span class="guest-action-icon" aria-hidden="true"><svg viewBox="0 0 48 48">${actionIcons[kind]}</svg></span>`;
-    const content = `<span class="primary guest-action-label">${escape(label)}</span>${icon}`;
-    const point = kind === 'shuttle' ? data.pickup[draft.group] : null;
-    const summary = point ? `<p class="guest-pickup"><strong>${escape(c().pickup)} ${point.number}</strong><br />${escape(point.address)}<br />${data.schedule[0][0]} · ${escape(c().boarding)}</p>` : '';
-    const link = kind === 'self' ? `href="${map(data.venue)}" target="_blank" rel="noopener noreferrer"` : 'href="index.html?step=4"';
-    box.dataset.mode = kind;
-    box.innerHTML = kind === 'online'
-      ? `<button type="button" class="guest-action-control guest-gift" aria-haspopup="dialog">${content}</button>`
-      : `<a class="guest-action-control" ${link}>${content}</a>${summary}`;
-    if (kind === 'online') box.querySelector('button').addEventListener('click', openGift);
-  }
-
   function render() {
     document.documentElement.lang = lang; document.getElementById('details-language').value = lang;
     document.querySelectorAll('[data-copy]').forEach(element => { element.textContent = c()[element.dataset.copy]; });
-    renderGuestAction();
+    document.getElementById('memories-home').href = `index.html?lang=${encodeURIComponent(lang)}`;
     document.getElementById('wish-name').placeholder = c().namePlaceholder;
     document.getElementById('wish-message').placeholder = c().messagePlaceholder;
     document.getElementById('close-album').setAttribute('aria-label', c().close);
-    document.getElementById('close-gift').setAttribute('aria-label', c().closeGift);
-    document.getElementById('gift-qr').alt = c().giftQr;
     document.getElementById('previous-photo').setAttribute('aria-label', c().previous);
     document.getElementById('next-photo').setAttribute('aria-label', c().next);
-    document.getElementById('event-list').innerHTML = `<article class="event-detail"><h3>${escape(c().brideParty)}</h3><p class="event-date">${escape(data.brideDate.split('-').reverse().join('.'))}</p><p>${escape(date(data.brideDate))}<br />${escape(data.brideTime)} · ${escape(c().banquet)}</p><p>${escape(data.brideVenue)}</p><a href="${map(data.brideVenue)}" target="_blank" rel="noopener noreferrer">${escape(c().map)} ↗</a></article><article class="event-detail"><h3>${escape(c().groomParty)}</h3><p class="event-date">${escape(data.date.split('-').reverse().join('.'))}</p><p>${escape(date(data.date))}<br />${escape(data.ceremonyTime)} · ${escape(c().ceremony)}<br />${escape(data.receptionTime)} · ${escape(c().banquet)}</p><p>${escape(data.venue)}</p><a href="${map(data.venue)}" target="_blank" rel="noopener noreferrer">${escape(c().map)} ↗</a></article>`;
     document.getElementById('album-grid').innerHTML = photos.map((photo, index) => `<button type="button" class="album-tile" data-photo="${index}" aria-label="${escape(c().photo)} ${index + 1}"><img src="assets/images/album/thumbs/${photo}" alt="${escape(c().photo)} ${index + 1} · ${escape(data.groom)} &amp; ${escape(data.bride)}" loading="lazy" decoding="async" /></button>`).join('');
     document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click', () => { photoTrigger = button; currentPhoto = Number(button.dataset.photo); showPhoto(); document.getElementById('album-dialog').showModal(); }));
     if (document.getElementById('album-dialog').open) showPhoto();
@@ -56,46 +27,6 @@
     const image = document.getElementById('album-image'); image.src = `assets/images/album/${photos[currentPhoto]}`; image.alt = `${c().photo} ${currentPhoto + 1} · ${data.groom} & ${data.bride}`;
     document.getElementById('photo-index').textContent = `${currentPhoto + 1} / ${photos.length}`;
   }
-  const giftDialog = document.getElementById('gift-dialog');
-  let giftTrigger;
-  function burstConfetti(button) {
-    const { left, top, width, height } = button.querySelector('.guest-action-icon').getBoundingClientRect();
-    const burst = document.createElement('div');
-    burst.className = 'gift-confetti';
-    burst.setAttribute('aria-hidden', 'true');
-    burst.style.left = `${left + width / 2}px`;
-    burst.style.top = `${top + height / 2}px`;
-    const colors = ['#e36b9a', '#f8bc50', '#f8acc8', '#786bcb', '#53ac9b'];
-    for (let i = 0; i < 32; i++) {
-      const piece = document.createElement('span');
-      piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.setProperty('--x', `${Math.random() * 280 - 140}px`);
-      piece.style.setProperty('--y', `${-55 - Math.random() * 115}px`);
-      piece.style.setProperty('--spin', `${Math.random() * 1080 - 540}deg`);
-      burst.append(piece);
-    }
-    document.body.append(burst);
-    window.setTimeout(() => burst.remove(), 620);
-  }
-  function openGift(event) {
-    const button = event.currentTarget;
-    if (button.classList.contains('is-opening') || giftDialog.open) return;
-    giftTrigger = button;
-    button.classList.add('is-opening');
-
-    const showGift = () => {
-      if (button.isConnected) giftDialog.showModal();
-    };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) showGift();
-    else {
-      burstConfetti(button);
-      window.setTimeout(showGift, 620);
-    }
-  }
-  giftDialog.addEventListener('close', () => {
-    giftTrigger?.classList.remove('is-opening');
-    giftTrigger?.focus();
-  });
   const dialog = document.getElementById('album-dialog');
   document.getElementById('close-album').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => photoTrigger?.focus());

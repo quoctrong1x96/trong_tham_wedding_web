@@ -1,5 +1,10 @@
 window.WEDDING_COPY = {
   vi: {
+    memoryEyebrow: "TRỌNG & THẮM · KỶ NIỆM NGÀY CƯỚI",
+    memoryTitle: "Cảm ơn vì đã chung vui cùng Trọng và Thắm",
+    memoryThanks: "Vợ chồng em cảm ơn mọi người đã dành thời gian, đi từ gần xa để chung vui cùng tụi em trong hai ngày cưới. Tụi em cũng trân trọng từng lời chúc gửi về từ xa.",
+    memoryPhotos: "Xem ảnh cưới",
+    memoryWishes: "Gửi lời chúc",
     wishBook: "Sổ lời chúc", wishMore: "Xem thêm lời chúc", wishShuffle: "Xáo lại lời chúc", wishShowing: "Đã hiển thị {count} lời chúc", wishAllShown: "Đã xem hết {count} lời chúc", wishLoadError: "Chưa tải được lời chúc. Vui lòng thử lại.",
     bookOpen: "Mở album", bookPrev: "Trang trước", bookNext: "Trang tiếp", bookRestart: "Xem lại", bookFront: "Bìa trước", bookBack: "Bìa sau", bookThanks: "Cảm ơn quý khách đã dành thời gian xem album cưới của chúng mình.",
     locale: 'vi-VN', back: 'Quay lại', footer: 'Có bạn, ngày vui thêm trọn vẹn.', wedding: 'MỘT LỜI MỜI TỪ TRÁI TIM',
@@ -19,6 +24,11 @@ window.WEDDING_COPY = {
     wishesTitle: 'Gửi chúng mình một lời thương.', wishesIntro: 'Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.', name: 'Tên của bạn', message: 'Lời chúc', namePlaceholder: 'Chúng mình gọi bạn là gì?', messagePlaceholder: 'Một lời chúc cho hành trình mới…', sendWish: 'Gửi lời chúc ♡', loadingWishes: 'Đang mở sổ lưu niệm…', emptyWishes: 'Hãy là người đầu tiên gửi một lời chúc nhé ♡', wishSaved: 'Đã lưu lời chúc. Cảm ơn bạn thật nhiều ♡', wishError: 'Chưa gửi được lời chúc. Nội dung vẫn ở đây để bạn thử lại.', wishesOffline: 'Sổ lời chúc chưa kết nối. Chúng mình chưa nhận được lời chúc mới.', refresh: 'Tải lại lời chúc', invalidName: 'Bạn nhập tên trước khi tiếp tục nhé. / Please enter your name. / 請先填寫姓名。',
   },
   en: {
+    memoryEyebrow: "TRỌNG & THẮM · WEDDING MEMORIES",
+    memoryTitle: "Thank you for celebrating with us",
+    memoryThanks: "Thank you for taking the time to celebrate with us across both wedding days. To everyone who sent their love from afar, your wishes meant so much to us too.",
+    memoryPhotos: "View wedding photos",
+    memoryWishes: "Leave a wish",
     wishBook: "Guestbook", wishMore: "Show more wishes", wishShuffle: "Shuffle wishes again", wishShowing: "Showing {count} wishes", wishAllShown: "All {count} wishes shown", wishLoadError: "Could not load wishes. Please try again.",
     bookOpen: "Open album", bookPrev: "Previous page", bookNext: "Next page", bookRestart: "Start again", bookFront: "Front cover", bookBack: "Back cover", bookThanks: "Thank you for taking the time to look through our wedding album.",
     locale: 'en-GB', back: 'Back', footer: 'Our day is lovelier with you.', wedding: 'AN INVITATION FROM THE HEART',
@@ -38,6 +48,11 @@ window.WEDDING_COPY = {
     wishesTitle: 'Leave a little love.', wishesIntro: 'Your name and message will appear publicly in our guestbook.', name: 'Your name', message: 'Your wish', namePlaceholder: 'What should we call you?', messagePlaceholder: 'A wish for our new adventure…', sendWish: 'Send a wish ♡', loadingWishes: 'Opening our guestbook…', emptyWishes: 'Be the first to leave a little love ♡', wishSaved: 'Your wish is saved. Thank you so much ♡', wishError: 'Your wish was not sent. Your message is kept here so you can retry.', wishesOffline: 'Our guestbook is not connected yet. New wishes have not been received.', refresh: 'Refresh wishes', invalidName: 'Please enter your name.',
   },
   'zh-TW': {
+    memoryEyebrow: "TRỌNG & THẮM · 婚禮回憶",
+    memoryTitle: "謝謝你們與我們共享喜悅",
+    memoryThanks: "謝謝大家在兩場婚禮中抽空前來，與我們一起分享喜悅。也謝謝從遠方送來祝福的親友，每一份心意我們都珍惜。",
+    memoryPhotos: "欣賞婚禮照片",
+    memoryWishes: "留言祝福",
     wishBook: "祝福留言簿", wishMore: "查看更多祝福", wishShuffle: "重新隨機排列祝福", wishShowing: "已顯示 {count} 則祝福", wishAllShown: "已顯示全部 {count} 則祝福", wishLoadError: "無法載入祝福，請再試一次。",
     bookOpen: "打開相簿", bookPrev: "上一頁", bookNext: "下一頁", bookRestart: "重新翻閱", bookFront: "封面", bookBack: "封底", bookThanks: "感謝您撥冗欣賞我們的婚禮相簿。",
     locale: 'zh-TW', back: '返回', footer: '有你的祝福，幸福更加圓滿。', wedding: '一份來自心底的邀請',
@@ -55,5 +70,4 @@ window.WEDDING_COPY = {
     eventTitle: '與幸福相約。', brideParty: '女方喜宴', groomParty: '結婚典禮與男方婚宴', ceremony: '結婚典禮', banquet: '婚宴', timeZone: '所有時間皆為越南時間（UTC+7，比台灣慢一小時）。',
     albumTitle: '愛的每個瞬間。', albumIntro: '點選照片即可放大欣賞。', close: '關閉照片', previous: '上一張', next: '下一張', photo: '婚紗照',
     wishesTitle: '留下一份溫暖的祝福。', wishesIntro: '你的姓名與祝福將公開顯示於留言簿。', name: '你的姓名', message: '你的祝福', namePlaceholder: '我們該怎麼稱呼你呢？', messagePlaceholder: '為我們的新旅程送上祝福…', sendWish: '送出祝福 ♡', loadingWishes: '正在開啟留言簿…', emptyWishes: '成為第一位送上祝福的人吧 ♡', wishSaved: '祝福已儲存，衷心感謝你 ♡', wishError: '祝福尚未送出，內容已保留，請再試一次。', wishesOffline: '留言簿尚未連線，新的祝福尚未送達。', refresh: '重新載入祝福', invalidName: '請先填寫姓名。',
-  },
-};
+  },};

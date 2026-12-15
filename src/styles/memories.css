@@ -1,0 +1,12 @@
+.memory-copy{max-width:600px;width:100%;align-self:center}
+.memory-copy .step-title{font-size:clamp(29px,4vw,57px);line-height:1.14;color:var(--navy);margin:0}
+.memory-copy .wedding-date{margin:20px 0 17px;flex-wrap:wrap}
+.memory-copy .step-intro{font-size:clamp(14px,1.3vw,17px);margin:0;line-height:1.7;color:#594f51;max-width:44ch}
+.memory-signature{font:italic 20px var(--serif);margin:17px 0 25px}
+.memory-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.memory-actions a{width:auto;justify-content:center;min-width:142px;text-align:center}
+.memory-actions .primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.memory-actions .primary:hover{background:#29496f}
+.memory-actions .outline-link{background:#fff8f9;border-color:#b86f87;color:#7b3650}
+#wish-form{scroll-margin-top:110px}
+@media(max-width:760px){.welcome-page .portrait{min-height:0;height:clamp(210px,32svh,310px)}.welcome-page .welcome-content{min-height:0}.memory-copy{padding:25px 0 28px}.memory-copy .wedding-date{gap:10px}.memory-copy .wedding-date::before,.memory-copy .wedding-date::after{width:12px}.memory-actions a{flex:1;min-width:128px}}

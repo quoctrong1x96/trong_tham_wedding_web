@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f7f2eb" /><meta name="description" content="Album cưới, thông tin ngày vui và sổ lời chúc của {{groom_name}} và {{bride_name}}." />
+<meta name="theme-color" content="#f7f2eb" /><meta name="description" content="Album cưới và sổ lời chúc của {{groom_name}} và {{bride_name}}." />
 <title>{{groom_name}} &amp; {{bride_name}} | Wedding album</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/welcome.css" /><link rel="stylesheet" href="assets/css/details.css" />
-<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js?v=20261215-wishes" defer></script><script src="assets/js/wedding-store.js?v=20261215-wishes" defer></script><link rel="stylesheet" href="assets/css/visitor-count.css" /><script src="assets/js/visitor-count.js" defer></script><link rel="stylesheet" href="assets/css/floating-wishes.css" /><script src="assets/js/floating-wishes.js?v=20261215-wishes" defer></script><script src="assets/js/album-photos.js" defer></script><link rel="stylesheet" href="assets/css/album-book.css" /><script src="assets/js/album-book.js" defer></script><script src="assets/js/details.js?v=20261215-wishes" defer></script>
-<link rel="stylesheet" href="assets/css/wedding-theme.css" /><script src="assets/js/music.js" defer></script></head><body class="details-page">
-<header class="details-header"><a class="wordmark" href="index.html"><span class="groom-name">TRỌNG</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">THẮM</span></a><nav aria-label="Wedding navigation"><a href="#wishes" data-copy="navWishes">Lời chúc</a><a href="#events" data-copy="navEvents">Ngày vui</a><a href="#album" data-copy="navAlbum">Album</a></nav><select id="details-language" aria-label="Ngôn ngữ / Language / 語言"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh-TW">繁體中文</option></select></header>
+<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js?v=20261215-thanks" defer></script><script src="assets/js/wedding-store.js?v=20261215-wishes" defer></script><link rel="stylesheet" href="assets/css/visitor-count.css" /><script src="assets/js/visitor-count.js" defer></script><link rel="stylesheet" href="assets/css/floating-wishes.css" /><script src="assets/js/floating-wishes.js?v=20261215-wishes" defer></script><script src="assets/js/album-photos.js" defer></script><link rel="stylesheet" href="assets/css/album-book.css" /><script src="assets/js/album-book.js" defer></script><script src="assets/js/details.js?v=20261215-thanks" defer></script>
+<link rel="stylesheet" href="assets/css/wedding-theme.css" /><script src="assets/js/music.js" defer></script><link rel="stylesheet" href="assets/css/memories.css?v=20261215-thanks" /></head><body class="details-page">
+<header class="details-header"><a class="wordmark" href="index.html" id="memories-home"><span class="groom-name">TRỌNG</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">THẮM</span></a><nav aria-label="Wedding navigation"><a href="#wishes" data-copy="navWishes">Lời chúc</a><a href="#album" data-copy="navAlbum">Album</a></nav><select id="details-language" aria-label="Ngôn ngữ / Language / 語言"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh-TW">繁體中文</option></select></header>
 <main>
-<section class="details-hero"><img src="assets/images/album/couple-details.jpg" alt="{{groom_name}} và {{bride_name}}" fetchpriority="high" /><div><p class="eyebrow" data-copy="wedding">MỘT LỜI MỜI TỪ TRÁI TIM</p><h1><span class="groom-name">{{groom_name}}</span><em class="heart-beat" aria-hidden="true">♥</em><span class="bride-name">{{bride_name}}</span></h1><p data-copy="detailsIntro">Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.</p><div id="guest-action" class="guest-action"></div></div></section>
+<section class="details-hero"><img src="assets/images/album/couple-details.jpg" alt="{{groom_name}} và {{bride_name}}" fetchpriority="high" /><div><p class="eyebrow" data-copy="memoryEyebrow">TRỌNG &amp; THẮM · KỶ NIỆM NGÀY CƯỚI</p><h1><span class="groom-name">{{groom_name}}</span><em class="heart-beat" aria-hidden="true">♥</em><span class="bride-name">{{bride_name}}</span></h1><p data-copy="memoryThanks">Vợ chồng em cảm ơn mọi người đã dành thời gian, đi từ gần xa để chung vui cùng tụi em trong hai ngày cưới. Tụi em cũng trân trọng từng lời chúc gửi về từ xa.</p><div class="memory-actions"><a class="primary" href="#album" data-copy="memoryPhotos">Xem ảnh cưới</a><a class="outline-link" href="#wish-form" data-copy="memoryWishes">Gửi lời chúc</a></div></div></section>
 <section class="detail-section" id="wishes"><p class="eyebrow">01 / <span data-copy="navWishes">Lời chúc</span></p><h2 data-copy="wishesTitle">Gửi chúng mình một lời thương.</h2><p class="detail-note" data-copy="wishesIntro">Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.</p><div class="wishes-layout"><section class="wishes-panel" aria-labelledby="wish-book-title">
   <h3 id="wish-book-title" data-copy="wishBook">Sổ lời chúc</h3>
   <p id="wish-count" class="detail-note" role="status"></p>
@@ -21,8 +21,7 @@
   </div>
   <p id="wish-list-error" class="detail-note" role="status" hidden></p>
 </section><form id="wish-form"><label for="wish-name" data-copy="name">Tên của bạn</label><input id="wish-name" name="name" required maxlength="100" autocomplete="name" /><label for="wish-message" data-copy="message">Lời chúc</label><textarea id="wish-message" name="message" rows="5" required maxlength="1000"></textarea><button type="submit" class="primary" data-copy="sendWish">Gửi lời chúc ♡</button><p id="wish-status" role="status" aria-live="polite" class="detail-note"></p></form></div></section>
-<section class="detail-section" id="events"><p class="eyebrow">02 / <span data-copy="navEvents">Ngày vui</span></p><h2 data-copy="eventTitle">Hẹn bạn ngày hạnh phúc.</h2><div id="event-list" class="event-list"></div><p class="detail-note" data-copy="timeZone"></p></section>
-<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">03 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2><div class="album-book" id="album-book">
+<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">02 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2><div class="album-book" id="album-book">
   <button class="book-stage" type="button" data-cover>
     <span class="book-paper"><img class="book-image" src="assets/images/album/book/front.jpg" alt="" /></span>
   </button>
@@ -35,17 +34,5 @@
 </div><p class="detail-note" data-copy="albumIntro">Chạm vào ảnh để xem lớn hơn.</p><div id="album-grid" class="album-grid"></div></div></section>
 </main><footer class="details-footer"><span class="groom-name">Trọng</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">Thắm</span> · 2026 <p data-copy="footer">Có bạn, ngày vui thêm trọn vẹn.</p></footer>
 <dialog id="album-dialog"><button id="close-album" class="close-album" type="button" aria-label="Đóng ảnh">×</button><img id="album-image" alt="" /><div class="album-controls"><button id="previous-photo" type="button">←</button><span id="photo-index"></span><button id="next-photo" type="button">→</button></div></dialog>
-<dialog id="gift-dialog" aria-labelledby="gift-title">
-  <form method="dialog"><button class="gift-close" id="close-gift" type="submit" aria-label="Đóng" autofocus>×</button></form>
-  <h2 id="gift-title" data-copy="gift">Gửi quà chúc phúc</h2>
-  <img class="gift-bank" src="assets/images/gift/vietcombank-logo.png" alt="Vietcombank" />
-  <dl class="gift-account">
-    <div><dt data-copy="accountNumber">Số tài khoản</dt><dd>1041914046</dd></div>
-    <div><dt data-copy="accountHolder">Chủ tài khoản</dt><dd>Nguyễn Thị Phương Hồng Thắm</dd></div>
-  </dl>
-  <p>Vợ em đại diện cho cả chú rể ạ</p>
-  <img id="gift-qr" class="gift-qr" src="assets/images/gift/vietcombank-qr.svg" width="224" height="224" alt="Quét mã VietQR để chuyển khoản" />
-  <img class="gift-groom" src="assets/images/gift/groom-chibi.png" width="86" height="96" alt="" />
-</dialog>
-<noscript><p class="noscript-note">Please enable JavaScript. <a href="nha-trai.html">Xem thiệp cưới / View invitation / 查看喜帖</a></p></noscript>
+<noscript><p class="noscript-note">Bật JavaScript để xem album và gửi lời chúc. Enable JavaScript to view the album and leave a wish. 請啟用 JavaScript 以瀏覽相簿並留言。</p></noscript>
 </body></html>
