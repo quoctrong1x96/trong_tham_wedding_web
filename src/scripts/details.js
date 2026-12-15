@@ -58,8 +58,10 @@
       const message = document.createElement('p'); message.textContent = wish.message;
       article.append(name, time, message, number); return article;
     });
+    const lastScroll = animate ? 0 : wishList.scrollTop;
     wishList.replaceChildren(...entries);
     wishList.hidden = !open;
+    wishList.scrollTop = lastScroll || 0;
     cover.hidden = open;
     cover.disabled = !cycle.left;
     const totalPages = pages.length + Math.ceil(cycle.left / wishPageSize);
@@ -106,10 +108,10 @@
     }
     renderWishList();
   }
-  cover.addEventListener('click', () => { if (cycle.left) { showNextWishes(); wishList.focus(); } });
+  cover.addEventListener('click', () => { if (cycle.left) { showNextWishes(); wishList.focus({ preventScroll: true }); } });
   moreWishes.addEventListener('click', showNextWishes);
   previousWishes.addEventListener('click', () => {
-    if (activePage > 0) { activePage--; renderWishList(true); if (activePage === 0) moreWishes.focus(); }
+    if (activePage > 0) { activePage--; renderWishList(true); if (activePage === 0) moreWishes.focus({ preventScroll: true }); }
   });
   refreshWishes.addEventListener('click', async event => {
     const button = event.currentTarget;
