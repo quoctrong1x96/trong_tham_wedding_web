@@ -71,11 +71,12 @@ test('fetches beyond the old limits without offset or skipped rows', async () =>
 
 const ready = () => new Promise(resolve => setImmediate(resolve));
 
-test('guestbook opens from cover and shows each wish once before reshuffling', async () => {
-  const rows = Array.from({ length: 7 }, (_, i) => make(i));
-  const { context, el } = harness(rows);
+test('guestbook opens newest-first and stops after the last spread', async () => {
+  const rows = Array.from({ length: 7 }, (_, i) => ({ ...make(7 - i), created_at: `2026-12-13T${String(13 - i).padStart(2, '0')}:00:00Z` }));
+  const { context, el, paths } = harness([...rows, { ...rows[0] }]);
   vm.runInContext(sources.details, context);
   await ready();
+  assert.equal(paths[0].searchParams.get('order'), 'created_at.desc,id.desc');
   const names = () => el('wish-list').children.map(x => x.children[0].textContent);
   const cover = el('open-wish-book'), next = el('more-wishes'), previous = el('previous-wishes');
   assert.equal(cover.disabled, false);
@@ -87,10 +88,8 @@ test('guestbook opens from cover and shows each wish once before reshuffling', a
   assert.equal(el('wish-count').textContent, 'Trang 1 / 4');
   assert.equal(previous.disabled, true);
   const first = names();
-  assert.equal(first.length, 2);
   next.events.click();
   const second = names();
-  assert.equal(second.length, 2);
   previous.events.click();
   assert.deepEqual(names(), first);
   next.events.click();
@@ -99,15 +98,33 @@ test('guestbook opens from cover and shows each wish once before reshuffling', a
   const third = names();
   next.events.click();
   const fourth = names();
-  const fullRound = [...first, ...second, ...third, ...fourth];
+  assert.deepEqual([...first, ...second, ...third, ...fourth], rows.map(row => row.name));
   assert.equal(fourth.length, 1);
-  assert.equal(new Set(fullRound).size, 7);
   assert.equal(el('wish-count').textContent, 'Trang 4 / 4');
-  assert.equal(next.textContent, 'Xáo lại lời chúc');
+  assert.equal(next.hidden, true);
   next.events.click();
-  assert.equal(el('wish-count').textContent, 'Trang 1 / 4');
-  assert.equal(names().length, 2);
-  assert.notEqual(names()[0], fullRound.at(-1));
+  assert.deepEqual(names(), fourth);
+});
+
+test('a new wish appears on the first page after sending from an open guestbook', async () => {
+  const rows = [make(3), make(2), make(1)];
+  const { context, el, setWishes } = harness(rows);
+  const form = el('wish-form');
+  form.querySelector = () => el('submit');
+  context.Event = class {};
+  context.dispatchEvent = () => {};
+  context.WeddingStore.uuid = () => make(4).id;
+  context.WeddingStore.saveWish = async wish => setWishes([{ ...make(4), name: wish.name, message: wish.message }, ...rows]);
+  vm.runInContext(sources.details, context);
+  await ready();
+  el('open-wish-book').events.click();
+  el('more-wishes').events.click();
+  assert.equal(el('wish-count').textContent, 'Trang 2 / 2');
+  el('wish-name').value = 'Khách mới';
+  el('wish-message').value = 'Chúc mừng hai bạn!';
+  await form.events.submit({ preventDefault() {}, currentTarget: form });
+  assert.equal(el('wish-count').textContent, 'Trang 1 / 2');
+  assert.deepEqual(el('wish-list').children.map(x => x.children[0].textContent), ['Khách mới', 'Khách 3']);
 });
 
 test('letter still saves real form values and keeps the writing on failure', async () => {

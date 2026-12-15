@@ -62,6 +62,17 @@
   }
   const normalizeWishText = text => text.normalize('NFC').trim().replace(/\s+/g, ' ');
   const wishKey = wish => JSON.stringify([normalizeWishText(wish.name).toLowerCase(), normalizeWishText(wish.message)]);
+  function uniqueWishes(wishes) {
+    const pool = new Map();
+    const ids = new Set();
+    for (const wish of wishes) {
+      if (!wish?.id || ids.has(wish.id) || typeof wish.name !== 'string' || typeof wish.message !== 'string') continue;
+      ids.add(wish.id);
+      const key = wishKey(wish);
+      if (!pool.has(key)) pool.set(key, wish);
+    }
+    return [...pool.values()];
+  }
   function shuffle(values) {
     const copy = [...values];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -77,14 +88,7 @@
     let last = saved.last ?? null;
     return {
       update(wishes) {
-        pool = new Map();
-        const ids = new Set();
-        for (const wish of wishes) {
-          if (!wish?.id || ids.has(wish.id) || typeof wish.name !== 'string' || typeof wish.message !== 'string') continue;
-          ids.add(wish.id);
-          const key = wishKey(wish);
-          if (!pool.has(key)) pool.set(key, wish);
-        }
+        pool = new Map(uniqueWishes(wishes).map(wish => [wishKey(wish), wish]));
         pending = [...new Set(pending)].filter(key => pool.has(key) && !seen.has(key));
         const queued = new Set(pending);
         pending.push(...shuffle([...pool.keys()].filter(key => !queued.has(key) && !seen.has(key))));
@@ -107,5 +111,5 @@
   const registerVisit = visitor => request('rpc/register_wedding_visit', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_visitor: visitor }),
   });
-  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes, loadAllWishes, makeWishCycle, registerVisit };
+  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes, loadAllWishes, uniqueWishes, makeWishCycle, registerVisit };
 })();

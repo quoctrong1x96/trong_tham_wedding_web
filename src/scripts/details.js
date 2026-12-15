@@ -42,15 +42,15 @@
   const previousWishes = document.getElementById('previous-wishes');
   const moreWishes = document.getElementById('more-wishes');
   const refreshWishes = document.getElementById('refresh-wishes');
-  const cycle = store.makeWishCycle();
-  let pages = [], activePage = -1, wishLoadState = 'loading';
+  let wishes = [], activePage = -1, wishLoadState = 'loading';
   function renderWishList(animate = false) {
     const open = activePage >= 0;
-    const spread = pages[activePage] || [];
+    const start = activePage * wishPageSize;
+    const spread = open ? wishes.slice(start, start + wishPageSize) : [];
     const entries = spread.map((wish, index) => {
       const article = document.createElement('article'); article.className = 'wish-entry wish-leaf' + (animate ? ' wish-leaf-turn' : '');
       const number = document.createElement('span'); number.className = 'wish-page-number';
-      number.textContent = String(pages.slice(0, activePage).reduce((count, page) => count + page.length, 0) + index + 1).padStart(2, '0');
+      number.textContent = String(start + index + 1).padStart(2, '0');
       number.setAttribute('aria-hidden', 'true');
       const name = document.createElement('strong'); name.textContent = wish.name;
       const time = document.createElement('time'); time.dateTime = wish.created_at;
@@ -63,44 +63,40 @@
     wishList.hidden = !open;
     wishList.scrollTop = lastScroll || 0;
     cover.hidden = open;
-    cover.disabled = !cycle.left;
-    const totalPages = pages.length + Math.ceil(cycle.left / wishPageSize);
+    cover.disabled = !wishes.length;
+    const totalPages = Math.ceil(wishes.length / wishPageSize);
     wishCount.textContent = open ? c().wishPage.replace('{page}', activePage + 1).replace('{total}', totalPages)
       : !store.configured ? c().wishesOffline
-      : cycle.size ? c().wishTotal.replace('{count}', cycle.size)
+      : wishes.length ? c().wishTotal.replace('{count}', wishes.length)
       : wishLoadState === 'loading' ? c().loadingWishes : wishLoadState === 'error' ? '' : c().emptyWishes;
     previousWishes.hidden = !open;
     previousWishes.disabled = activePage < 1;
-    const hasNext = activePage < pages.length - 1 || cycle.left > 0;
-    moreWishes.textContent = hasNext ? c().wishNext : c().wishShuffle;
-    moreWishes.hidden = !open || (!hasNext && cycle.size < 2);
+    const hasNext = open && activePage + 1 < totalPages;
+    moreWishes.textContent = c().wishNext;
+    moreWishes.hidden = !hasNext;
     wishListError.hidden = wishLoadState !== 'error';
     wishListError.textContent = c().wishLoadError;
     refreshWishes.hidden = wishLoadState !== 'error';
   }
   function showNextWishes() {
-    if (activePage < pages.length - 1) activePage++;
-    else {
-      if (!cycle.left) {
-        if (cycle.size < 2) return;
-        cycle.refill();
-        pages = [];
-      }
-      const spread = [];
-      while (cycle.left && spread.length < wishPageSize) spread.push(cycle.take());
-      pages.push(spread);
-      activePage = pages.length - 1;
-    }
+    if ((activePage + 1) * wishPageSize >= wishes.length) return;
+    activePage++;
     renderWishList(true);
+    if (moreWishes.hidden) wishList.focus({ preventScroll: true });
   }
-  async function loadWishes() {
+  async function loadWishes({ newest = false } = {}) {
     if (!store.configured) return;
     const version = ++loadVersion;
     wishLoadState = 'loading';
     try {
-      const wishes = await store.loadAllWishes();
+      // The server already orders by created_at DESC, then id DESC across pages.
+      const rows = await store.loadAllWishes();
       if (version !== loadVersion) return;
-      cycle.update(wishes);
+      wishes = store.uniqueWishes(rows);
+      if (activePage >= 0) {
+        activePage = newest && wishes.length ? 0 : Math.min(activePage, Math.ceil(wishes.length / wishPageSize) - 1);
+        if (newest) wishList.scrollTop = 0;
+      }
       wishLoadState = 'ready';
     } catch {
       if (version !== loadVersion) return;
@@ -108,7 +104,7 @@
     }
     renderWishList();
   }
-  cover.addEventListener('click', () => { if (cycle.left) { showNextWishes(); wishList.focus({ preventScroll: true }); } });
+  cover.addEventListener('click', () => { if (wishes.length) { showNextWishes(); wishList.focus({ preventScroll: true }); } });
   moreWishes.addEventListener('click', showNextWishes);
   previousWishes.addEventListener('click', () => {
     if (activePage > 0) { activePage--; renderWishList(true); if (activePage === 0) moreWishes.focus({ preventScroll: true }); }
@@ -136,7 +132,7 @@
       window.dispatchEvent(new Event('wedding-wish-saved'));
       if (wishMessage.value.trim() === submitted.message) wishMessage.value = '';
       updateWishCharacters();
-      wishAttempt = null; await loadWishes();
+      wishAttempt = null; await loadWishes({ newest: true });
     } catch { status.textContent = c().wishError; }
     finally { sending = false; button.disabled = false; }
   });
