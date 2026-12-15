@@ -1,5 +1,11 @@
 window.WEDDING_COPY = {
   vi: {
+    wishOpen: "Mở sổ lời chúc",
+    wishPage: "Trang {page} / {total}",
+    wishTotal: "{count} lời chúc",
+    wishNext: "Trang tiếp →",
+    wishToCouple: "GỬI TRỌNG & THẮM",
+    wishLetterTitle: "Một tấm thiệp nhỏ",
     memoryEyebrow: "TRỌNG & THẮM · KỶ NIỆM NGÀY CƯỚI",
     memoryTitle: "Cảm ơn vì đã chung vui cùng Trọng và Thắm",
     memoryThanks: "Vợ chồng em cảm ơn mọi người đã dành thời gian, đi từ gần xa để chung vui cùng tụi em trong hai ngày cưới. Tụi em cũng trân trọng từng lời chúc gửi về từ xa.",
@@ -24,6 +30,12 @@ window.WEDDING_COPY = {
     wishesTitle: 'Gửi chúng mình một lời thương.', wishesIntro: 'Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.', name: 'Tên của bạn', message: 'Lời chúc', namePlaceholder: 'Chúng mình gọi bạn là gì?', messagePlaceholder: 'Một lời chúc cho hành trình mới…', sendWish: 'Gửi lời chúc ♡', loadingWishes: 'Đang mở sổ lưu niệm…', emptyWishes: 'Hãy là người đầu tiên gửi một lời chúc nhé ♡', wishSaved: 'Đã lưu lời chúc. Cảm ơn bạn thật nhiều ♡', wishError: 'Chưa gửi được lời chúc. Nội dung vẫn ở đây để bạn thử lại.', wishesOffline: 'Sổ lời chúc chưa kết nối. Chúng mình chưa nhận được lời chúc mới.', refresh: 'Tải lại lời chúc', invalidName: 'Bạn nhập tên trước khi tiếp tục nhé. / Please enter your name. / 請先填寫姓名。',
   },
   en: {
+    wishOpen: "Open the guestbook",
+    wishPage: "Spread {page} of {total}",
+    wishTotal: "{count} wishes",
+    wishNext: "Next page →",
+    wishToCouple: "TO TRỌNG & THẮM",
+    wishLetterTitle: "A little note",
     memoryEyebrow: "TRỌNG & THẮM · WEDDING MEMORIES",
     memoryTitle: "Thank you for celebrating with us",
     memoryThanks: "Thank you for taking the time to celebrate with us across both wedding days. To everyone who sent their love from afar, your wishes meant so much to us too.",
@@ -48,6 +60,12 @@ window.WEDDING_COPY = {
     wishesTitle: 'Leave a little love.', wishesIntro: 'Your name and message will appear publicly in our guestbook.', name: 'Your name', message: 'Your wish', namePlaceholder: 'What should we call you?', messagePlaceholder: 'A wish for our new adventure…', sendWish: 'Send a wish ♡', loadingWishes: 'Opening our guestbook…', emptyWishes: 'Be the first to leave a little love ♡', wishSaved: 'Your wish is saved. Thank you so much ♡', wishError: 'Your wish was not sent. Your message is kept here so you can retry.', wishesOffline: 'Our guestbook is not connected yet. New wishes have not been received.', refresh: 'Refresh wishes', invalidName: 'Please enter your name.',
   },
   'zh-TW': {
+    wishOpen: "打開祝福留言簿",
+    wishPage: "第 {page} 頁，共 {total} 頁",
+    wishTotal: "共 {count} 則祝福",
+    wishNext: "下一頁 →",
+    wishToCouple: "致 TRỌNG 與 THẮM",
+    wishLetterTitle: "一張小卡片",
     memoryEyebrow: "TRỌNG & THẮM · 婚禮回憶",
     memoryTitle: "謝謝你們與我們共享喜悅",
     memoryThanks: "謝謝大家在兩場婚禮中抽空前來，與我們一起分享喜悅。也謝謝從遠方送來祝福的親友，每一份心意我們都珍惜。",
