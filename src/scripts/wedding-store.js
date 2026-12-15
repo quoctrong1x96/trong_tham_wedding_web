@@ -30,11 +30,82 @@
       method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=minimal' },
       body: JSON.stringify({ id: wish.id, name: wish.name, message: wish.message, language: wish.lang }),
     });
+    allWishesRequest = null;
   }
   const loadWishes = ({ offset = 0, limit = 50 } = {}) =>
     request(`wedding_wishes?select=id,name,message,created_at&order=created_at.desc,id.desc&limit=${limit}&offset=${offset}`);
+  // Read every public wish in a stable keyset traversal. New wishes do not shift
+  // positions of records already fetched; a later refresh picks them up.
+  let allWishesRequest;
+  async function fetchAllWishes() {
+    const limit = 100;
+    const all = [];
+    let cursor = '';
+    for (;;) {
+      const page = await request(`wedding_wishes?select=id,name,message,created_at&order=created_at.desc,id.desc&limit=${limit}${cursor}`);
+      if (!Array.isArray(page)) throw new Error('Invalid wish list');
+      all.push(...page);
+      if (page.length < limit) return all;
+      const { id, created_at: at } = page.at(-1);
+      if (!/^[a-f0-9-]{36}$/i.test(id) || !Number.isFinite(Date.parse(at))) throw new Error('Invalid wish cursor');
+      const next = '&or=' + encodeURIComponent(`(created_at.lt.${at},and(created_at.eq.${at},id.lt.${id}))`);
+      if (cursor === next) throw new Error('Wish cursor did not advance');
+      cursor = next;
+    }
+  }
+  function loadAllWishes() {
+    if (!allWishesRequest) {
+      const current = fetchAllWishes().finally(() => { if (allWishesRequest === current) allWishesRequest = null; });
+      allWishesRequest = current;
+    }
+    return allWishesRequest;
+  }
+  const normalizeWishText = text => text.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const wishKey = wish => JSON.stringify([normalizeWishText(wish.name).toLowerCase(), normalizeWishText(wish.message)]);
+  function shuffle(values) {
+    const copy = [...values];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function makeWishCycle(saved = {}) {
+    let pool = new Map();
+    let seen = new Set(Array.isArray(saved.seen) ? saved.seen : []);
+    let pending = Array.isArray(saved.pending) ? [...saved.pending] : [];
+    let last = saved.last ?? null;
+    return {
+      update(wishes) {
+        pool = new Map();
+        const ids = new Set();
+        for (const wish of wishes) {
+          if (!wish?.id || ids.has(wish.id) || typeof wish.name !== 'string' || typeof wish.message !== 'string') continue;
+          ids.add(wish.id);
+          const key = wishKey(wish);
+          if (!pool.has(key)) pool.set(key, wish);
+        }
+        pending = [...new Set(pending)].filter(key => pool.has(key) && !seen.has(key));
+        const queued = new Set(pending);
+        pending.push(...shuffle([...pool.keys()].filter(key => !queued.has(key) && !seen.has(key))));
+      },
+      refill() {
+        if (pending.length || !pool.size) return;
+        seen = new Set();
+        pending = shuffle(pool.keys());
+        if (pending.length > 1 && pending[0] === last) [pending[0], pending[1]] = [pending[1], pending[0]];
+      },
+      take() {
+        if (!pending.length) return null;
+        last = pending.shift(); seen.add(last); return pool.get(last);
+      },
+      snapshot() { return { pending: [...pending], seen: [...seen], last }; },
+      get size() { return pool.size; },
+      get left() { return pending.length; },
+    };
+  }
   const registerVisit = visitor => request('rpc/register_wedding_visit', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_visitor: visitor }),
   });
-  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes, registerVisit };
+  window.WeddingStore = { configured, uuid, readDraft, writeDraft, saveResponse, saveWish, loadWishes, loadAllWishes, makeWishCycle, registerVisit };
 })();

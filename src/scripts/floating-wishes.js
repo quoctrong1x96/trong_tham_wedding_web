@@ -21,13 +21,16 @@
     return fallback;
   }
 
-  let state = readState({ wishes: [], lastId: null, active: [], nextAt: 0 });
+  let state = readState({ wishes: [], active: [], nextAt: 0 });
+  let cycle = store.makeWishCycle(state.cycle);
+  cycle.update(state.wishes);
   let timer;
   const cards = new Map();
   let refreshing = false;
   let refreshAgain = false;
 
   function persist() {
+    state.cycle = cycle.snapshot();
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   }
 
@@ -68,16 +71,15 @@
 
     const nextAt = state.nextAt || 0;
     const freeLanes = lanes.map((_, i) => i).filter(i => !state.active.some(card => card.lane === i));
-    const last = state.wishes.findIndex(wish => wish.id === state.lastId);
-    const wish = state.wishes.slice(last + 1).concat(state.wishes.slice(0, last + 1))
-      .find(item => !activeIds.has(item.id));
-    if (wish && freeLanes.length && now >= nextAt) {
+    if (!cycle.left && !state.active.length) cycle.refill();
+    const canShow = cycle.left && freeLanes.length;
+    if (canShow && now >= nextAt) {
+      const wish = cycle.take();
       const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
       state.active.push({
         wish, lane, startedAt: now,
         x: 5 + Math.random() * 90, y: lanes[lane] + Math.random() * 6,
       });
-      state.lastId = wish.id;
       state.nextAt = now + 2400 + Math.random() * 4600;
       persist();
     }
@@ -86,7 +88,7 @@
       if (!cards.has(card.wish.id)) render(card, now - card.startedAt);
     }
     const wakeups = state.active.map(card => card.startedAt + duration);
-    if (wish && freeLanes.length && state.nextAt > now) wakeups.push(state.nextAt);
+    if (canShow && state.nextAt > now) wakeups.push(state.nextAt);
     if (wakeups.length) timer = setTimeout(tick, Math.max(1, Math.ceil(Math.min(...wakeups) - now)));
   }
 
@@ -102,7 +104,7 @@
     if (refreshing) { refreshAgain = true; return; }
     refreshing = true;
     try {
-      const requests = store.configured ? [store.loadWishes()] : [];
+      const requests = store.configured ? [store.loadAllWishes()] : [];
       // GitHub Pages serves static files. The local Node server also has invitation wishes.
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
       if (local || (!store.configured && /^https?:$/.test(location.protocol))) {
@@ -118,9 +120,8 @@
           unique.set(wish.id, wish);
         }
       }
-      // Oldest first within the recent set so newly added wishes join the end of the cycle.
-      state.wishes = [...unique.values()].sort((a, b) =>
-        Date.parse(a.created_at) - Date.parse(b.created_at) || String(a.id).localeCompare(String(b.id))).slice(-50);
+      state.wishes = [...unique.values()];
+      cycle.update(state.wishes);
       persist();
       tick();
     } finally {
@@ -133,6 +134,8 @@
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     state = readState(state);
+    cycle = store.makeWishCycle(state.cycle);
+    cycle.update(state.wishes);
     layer.replaceChildren();
     cards.clear();
     tick();

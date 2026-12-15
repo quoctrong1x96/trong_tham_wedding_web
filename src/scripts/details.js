@@ -50,7 +50,7 @@
     document.getElementById('album-grid').innerHTML = photos.map((photo, index) => `<button type="button" class="album-tile" data-photo="${index}" aria-label="${escape(c().photo)} ${index + 1}"><img src="assets/images/album/thumbs/${photo}" alt="${escape(c().photo)} ${index + 1} · ${escape(data.groom)} &amp; ${escape(data.bride)}" loading="lazy" decoding="async" /></button>`).join('');
     document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click', () => { photoTrigger = button; currentPhoto = Number(button.dataset.photo); showPhoto(); document.getElementById('album-dialog').showModal(); }));
     if (document.getElementById('album-dialog').open) showPhoto();
-    loadWishes();
+    renderWishList();
   }
   function showPhoto() {
     const image = document.getElementById('album-image'); image.src = `assets/images/album/${photos[currentPhoto]}`; image.alt = `${c().photo} ${currentPhoto + 1} · ${data.groom} & ${data.bride}`;
@@ -108,54 +108,59 @@
   const wishCount = document.getElementById('wish-count');
   const wishListError = document.getElementById('wish-list-error');
   const moreWishes = document.getElementById('more-wishes');
-  let wishOffset = 0;
-  const shownWishes = new Set();
-  async function loadWishes(append = false) {
-    const version = ++loadVersion;
-    wishListError.hidden = true;
-    if (!append) {
-      shownWishes.clear();
-      wishOffset = 0;
-      wishList.replaceChildren();
-      moreWishes.hidden = true;
-      wishCount.textContent = store.configured ? c().loadingWishes : c().wishesOffline;
+  const cycle = store.makeWishCycle();
+  let shown = [], wishLoadState = 'loading';
+  function renderWishList(focusAt = -1) {
+    const entries = shown.map(wish => {
+      const article = document.createElement('article'); article.className = 'wish-entry';
+      const name = document.createElement('strong'); name.textContent = wish.name;
+      const time = document.createElement('time'); time.dateTime = wish.created_at;
+      time.textContent = new Intl.DateTimeFormat(c().locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(wish.created_at));
+      const message = document.createElement('p'); message.textContent = wish.message;
+      article.append(name, time, message); return article;
+    });
+    wishList.replaceChildren(...entries);
+    wishCount.textContent = !store.configured ? c().wishesOffline
+      : shown.length ? (cycle.left ? c().wishShowing : c().wishAllShown).replace('{count}', shown.length)
+      : wishLoadState === 'loading' ? c().loadingWishes : wishLoadState === 'error' ? '' : c().emptyWishes;
+    moreWishes.textContent = cycle.left ? c().wishMore : c().wishShuffle;
+    moreWishes.hidden = !cycle.left && cycle.size < 2;
+    wishListError.hidden = wishLoadState !== 'error';
+    wishListError.textContent = c().wishLoadError;
+    if (entries[focusAt]) { entries[focusAt].tabIndex = -1; entries[focusAt].focus(); }
+  }
+  function showNextWishes(focus = false) {
+    if (!cycle.left) {
+      if (cycle.size < 2) return;
+      cycle.refill();
+      shown = [];
     }
+    const start = shown.length;
+    while (cycle.left && shown.length < start + wishPageSize) shown.push(cycle.take());
+    renderWishList(focus ? start : -1);
+  }
+  async function loadWishes() {
     if (!store.configured) return;
+    const version = ++loadVersion;
+    wishLoadState = 'loading';
     moreWishes.disabled = true;
+    renderWishList();
     try {
-      const wishes = await store.loadWishes({ offset: wishOffset, limit: wishPageSize + 1 });
+      const wishes = await store.loadAllWishes();
       if (version !== loadVersion) return;
-      const page = wishes.slice(0, wishPageSize);
-      wishOffset += page.length;
-      const hasMore = wishes.length > wishPageSize;
-      const entries = page.filter(wish => !shownWishes.has(wish.id)).map(wish => {
-        shownWishes.add(wish.id);
-        const article = document.createElement('article'); article.className = 'wish-entry';
-        const name = document.createElement('strong'); name.textContent = wish.name;
-        const time = document.createElement('time'); time.dateTime = wish.created_at;
-        time.textContent = new Intl.DateTimeFormat(c().locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(wish.created_at));
-        const message = document.createElement('p'); message.textContent = wish.message;
-        article.append(name, time, message); return article;
-      });
-      wishList.append(...entries);
-      wishCount.textContent = shownWishes.size
-        ? (hasMore ? c().wishShowing : c().wishAllShown).replace('{count}', shownWishes.size)
-        : c().emptyWishes;
-      moreWishes.hidden = !hasMore;
-      if (append && entries.length) {
-        entries[0].tabIndex = -1;
-        entries[0].focus();
-      }
+      cycle.update(wishes);
+      wishLoadState = 'ready';
+      if (!shown.length && cycle.left) showNextWishes();
+      else renderWishList();
     } catch {
       if (version !== loadVersion) return;
-      if (!append) wishCount.textContent = '';
-      wishListError.textContent = c().wishLoadError;
-      wishListError.hidden = false;
+      wishLoadState = 'error';
+      renderWishList();
     } finally {
       if (version === loadVersion) moreWishes.disabled = false;
     }
   }
-  moreWishes.addEventListener('click', () => loadWishes(true));
+  moreWishes.addEventListener('click', () => showNextWishes(true));
   document.getElementById('refresh-wishes').addEventListener('click', async event => {
     const button = event.currentTarget;
     button.disabled = true;
@@ -183,4 +188,5 @@
   });
   if (typeof draft?.name === 'string') document.getElementById('wish-name').value = draft.name;
   render();
+  loadWishes();
 })();
