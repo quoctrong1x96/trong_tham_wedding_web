@@ -31,3 +31,8 @@
 @media(max-width:610px){.bridal-stage{aspect-ratio:1.52}.bridal-cover{width:57%}}
 @media(orientation:landscape) and (max-height:560px){.bridal-stage{max-height:56svh}.bridal-top{padding-block:3px}.bridal-intro{margin-bottom:7px}}
 @media(prefers-reduced-motion:reduce){.bridal-spread .bridal-leaf{animation:none!important}}
+
+.bridal-inline{max-width:980px;margin:16px auto 42px;padding:clamp(14px,3vw,26px) clamp(8px,3vw,25px);border:1px solid #dbbac8;border-radius:15px;background:linear-gradient(155deg,#fff4f7,#f6edf3 64%,#eef1f8);scroll-margin-top:90px}
+.bridal-main .bridal-chapter-title{font:400 clamp(25px,4.4vw,42px)/1.12 var(--serif);margin:0;color:#193556}
+.bridal-inline .bridal-stage{max-height:52vh;max-height:52svh}
+@media(max-width:610px){.bridal-inline .bridal-stage{max-height:48svh}}

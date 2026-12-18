@@ -6,8 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/welcome.css" /><link rel="stylesheet" href="assets/css/details.css?v=20261218-albums" />
-<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js?v=20261215-book" defer></script><script src="assets/js/wedding-store.js?v=20261215-newest" defer></script><link rel="stylesheet" href="assets/css/visitor-count.css" /><script src="assets/js/visitor-count.js" defer></script><script src="assets/js/album-photos.js" defer></script><link rel="stylesheet" href="assets/css/album-book.css" /><script src="assets/js/album-book.js" defer></script><script src="assets/js/details.js?v=20261218-albums" defer></script>
-<link rel="stylesheet" href="assets/css/wedding-theme.css" /><script src="assets/js/music.js" defer></script><link rel="stylesheet" href="assets/css/memories.css?v=20261215-thanks" /><link rel="stylesheet" href="assets/css/wish-album.css?v=20261215-fixed-book" /></head><body class="details-page">
+<script src="assets/js/site-config.js" defer></script><script src="assets/js/wedding-data.js" defer></script><script src="assets/js/wedding-copy.js?v=20261215-book" defer></script><script src="assets/js/wedding-store.js?v=20261215-newest" defer></script><link rel="stylesheet" href="assets/css/visitor-count.css" /><script src="assets/js/visitor-count.js" defer></script><script src="assets/js/album-photos.js" defer></script><link rel="stylesheet" href="assets/css/album-book.css" /><script src="assets/js/album-book.js" defer></script><script src="assets/js/details.js?v=20261218-inline" defer></script>
+<link rel="stylesheet" href="assets/css/wedding-theme.css" /><script src="assets/js/music.js" defer></script><link rel="stylesheet" href="assets/css/memories.css?v=20261215-thanks" /><link rel="stylesheet" href="assets/css/wish-album.css?v=20261215-fixed-book" /><link rel="stylesheet" href="assets/css/bridal-book.css?v=20261218-inline" /><script src="assets/js/bridal-photos.js" defer></script><script src="assets/js/bridal-book.js?v=20261218-inline" defer></script></head><body class="details-page">
 <header class="details-header"><a class="wordmark" href="index.html" id="memories-home"><span class="groom-name">TRỌNG</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">THẮM</span></a><nav aria-label="Wedding navigation"><a href="#wishes" data-copy="navWishes">Lời chúc</a><a href="#album" data-copy="navAlbum">Album</a></nav><select id="details-language" aria-label="Ngôn ngữ / Language / 語言"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh-TW">繁體中文</option></select></header>
 <main>
 <section class="details-hero"><img src="assets/images/album/couple-details.jpg" alt="{{groom_name}} và {{bride_name}}" fetchpriority="high" /><div><p class="eyebrow" data-copy="memoryEyebrow">TRỌNG &amp; THẮM · KỶ NIỆM NGÀY CƯỚI</p><h1><span class="groom-name">{{groom_name}}</span><em class="heart-beat" aria-hidden="true">♥</em><span class="bride-name">{{bride_name}}</span></h1><p data-copy="memoryThanks">Vợ chồng em cảm ơn mọi người đã dành thời gian, đi từ gần xa để chung vui cùng tụi em trong hai ngày cưới. Tụi em cũng trân trọng từng lời chúc gửi về từ xa.</p><div class="memory-actions"><a class="primary" href="#album" data-copy="memoryPhotos">Xem ảnh cưới</a><a class="outline-link" href="#wish-form" data-copy="memoryWishes">Gửi lời chúc</a></div></div></section>
@@ -51,7 +51,31 @@
     </form>
   </div>
 </section>
-<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">02 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2><a id="bridal-book-link" class="outline-link album-chapter-link" href="album-nha-gai.html?lang=vi"><span><strong data-copy="brideBookTitle">Ngày cưới Nhà gái</strong><small>06.12.2026</small></span><span data-copy="brideBookAction">Xem album →</span></a><div class="album-book" id="album-book">
+<section class="album-section" id="album"><div class="detail-section"><p class="eyebrow">02 / <span data-copy="navAlbum">Album</span></p><h2 data-copy="albumTitle">Những khoảnh khắc thương.</h2>
+<section id="album-nha-gai" class="bridal-main bridal-inline" aria-labelledby="bridal-section-title">
+  <p class="bridal-date"><time datetime="2026-12-06">06 · 12 · 2026</time></p>
+  <h3 class="bridal-chapter-title" id="bridal-section-title" data-words="title">Ngày cưới Nhà gái</h3>
+  <p class="bridal-intro" data-words="intro">Một ngày để nhớ, hai trang ảnh mỗi lần lật.</p>
+  <section class="bridal-book" id="bridal-book" aria-label="Album Nhà gái">
+    <div class="bridal-stage" id="bridal-stage">
+      <button class="bridal-cover" id="bridal-cover" type="button" disabled>
+        <span class="bridal-cover-mark" aria-hidden="true">T ♥ T</span>
+        <span data-words="cover">Album Nhà gái</span><small data-words="open">Mở album →</small>
+      </button>
+      <div class="bridal-spread" id="bridal-spread" hidden>
+        <button class="bridal-leaf" data-side="0" type="button"><img draggable="false" alt=""><span class="bridal-folio"></span></button>
+        <button class="bridal-leaf" data-side="1" type="button"><img draggable="false" alt=""><span class="bridal-folio"></span></button>
+      </div>
+    </div>
+    <div class="bridal-controls">
+      <button class="outline-link" id="bridal-prev" type="button" aria-controls="bridal-spread" disabled data-words="prev">← Trang trước</button>
+      <output aria-live="polite" id="bridal-index"></output>
+      <button class="outline-link" id="bridal-next" type="button" aria-controls="bridal-spread" disabled data-words="next">Trang tiếp →</button>
+    </div>
+    <p class="bridal-help" data-words="tip">Vuốt ngang để lật. Chạm vào ảnh để xem lớn.</p>
+  </section>
+</section>
+<div class="album-book" id="album-book">
   <button class="book-stage" type="button" data-cover>
     <span class="book-paper"><img class="book-image" src="assets/images/album/book/front.jpg" alt="" /></span>
   </button>
@@ -64,5 +88,6 @@
 </div><p class="detail-note" data-copy="albumIntro">Chạm vào ảnh để xem lớn hơn.</p><div id="album-grid" class="album-grid"></div></div></section>
 </main><footer class="details-footer"><span class="groom-name">Trọng</span> <i class="heart-beat" aria-hidden="true">♥</i> <span class="bride-name">Thắm</span> · 2026 <p data-copy="footer">Có bạn, ngày vui thêm trọn vẹn.</p></footer>
 <dialog id="album-dialog"><button id="close-album" class="close-album" type="button" aria-label="Đóng ảnh">×</button><img id="album-image" alt="" /><div class="album-controls"><button id="previous-photo" type="button">←</button><span id="photo-index"></span><button id="next-photo" type="button">→</button></div></dialog>
+<dialog id="bridal-zoom" class="bridal-zoom" aria-label="Xem ảnh lớn"><form method="dialog"><button class="bridal-close" aria-label="Đóng">×</button></form><img alt=""></dialog>
 <noscript><p class="noscript-note">Bật JavaScript để xem album và gửi lời chúc. Enable JavaScript to view the album and leave a wish. 請啟用 JavaScript 以瀏覽相簿並留言。</p></noscript>
 </body></html>
