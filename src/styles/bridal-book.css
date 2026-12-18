@@ -1,0 +1,33 @@
+.bridal-page{background:radial-gradient(ellipse at 100% 0,#f7dce6 0,transparent 50%),radial-gradient(ellipse at 0 100%,#e6eaf5 0,transparent 48%),#faf6f2;min-height:100svh;color:#462e3a}
+.bridal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:auto;padding:16px clamp(12px,4vw,32px);font-size:13px}
+.bridal-top a{color:#743d56;text-decoration:none;padding-block:8px}
+.bridal-main{text-align:center;max-width:1060px;margin:auto;padding:clamp(8px,3vw,22px) clamp(10px,4vw,44px) 24px}
+.bridal-date{margin:0 0 6px;color:#884260;letter-spacing:.2em;font-size:12px}
+.bridal-main h1{font:400 clamp(27px,5.5vw,52px)/1.08 var(--serif);margin:0;color:#193556}
+.bridal-intro,.bridal-help{color:#684d58;font-size:clamp(12px,2.2vw,15px);margin:8px 0 15px}
+.bridal-stage{display:grid;place-items:stretch;aspect-ratio:1.86;max-height:62vh;max-height:62svh;min-height:0;perspective:1200px;touch-action:pan-y}
+.bridal-cover{grid-area:1/1;justify-self:center;width:min(55%,440px);min-width:min(58%,180px);border:1px solid #b58191;border-radius:5px 14px 14px 5px;box-shadow:4px 4px #d6c2c5,7px 7px #ae8291,10px 16px 30px #462e3a33;background:linear-gradient(90deg,#a6718540,transparent 8%),linear-gradient(145deg,#f0d4e2,#f7e6eb 70%,#e1e8f1);color:#763953;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,14px);font:400 clamp(17px,3.5vw,34px)/1.12 var(--serif);padding:8px;position:relative}
+.bridal-cover::before{content:'';position:absolute;inset:9px;border:1px solid #b58191;border-radius:3px 9px 9px 3px;pointer-events:none}
+.bridal-cover-mark{border:1px solid #b58191;border-radius:50%;display:grid;place-items:center;width:clamp(30px,7vw,60px);aspect-ratio:1;font:500 clamp(8px,1.8vw,14px) var(--sans)}
+.bridal-cover small{font:500 clamp(10px,1.8vw,13px) var(--sans);border:1px solid #b58191;border-radius:20px;padding:5px 10px}
+.bridal-spread{grid-area:1/1;border:1px solid #d4b8bd;display:grid;grid-template: minmax(0,1fr)/repeat(2,minmax(0,1fr));min-width:0;min-height:0;border-radius:9px;box-shadow:0 4px #e2d2c8,0 7px #b78f9a,0 14px 25px #4d2f4033;background:linear-gradient(90deg,#fffcf5 48%,#d8bdb3 50%,#f3e6d9 51%,#fffcf5 54%)}
+.bridal-leaf{border:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:4px;min-width:0;min-height:0;padding:clamp(5px,1.5vw,17px);color:#71495b;background:transparent;transform-origin:right center}
+.bridal-leaf + .bridal-leaf{transform-origin:left center}
+.bridal-leaf img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:3px}
+.bridal-leaf[data-empty]{visibility:hidden}
+.bridal-folio{font-size:10px;letter-spacing:.12em}
+.bridal-spread[data-turn=forward] .bridal-leaf{animation:bridal-turn .38s ease-out both}
+.bridal-spread[data-turn=back] .bridal-leaf{animation:bridal-turn-back .38s ease-out both}
+@keyframes bridal-turn{from{opacity:.4;transform:rotateY(-16deg)}to{opacity:1;transform:none}}
+@keyframes bridal-turn-back{from{opacity:.4;transform:rotateY(16deg)}to{opacity:1;transform:none}}
+.bridal-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:clamp(5px,2vw,12px);margin:19px auto 0;max-width:540px}
+.bridal-controls .outline-link{justify-content:center;text-align:center;background:#fffaf3;color:#713e55;border-color:#cea7b4;padding:7px;min-height:44px;font-size:clamp(11px,2.3vw,14px)}
+.bridal-controls output{font-size:clamp(11px,2.8vw,14px);color:#713e55}
+.bridal-help{margin-top:8px}
+.bridal-zoom{max-width:min(94vw,1280px);max-height:94vh;max-height:94svh;padding:0;border:0;border-radius:8px;background:#211921;overflow:hidden}
+.bridal-zoom::backdrop{background:#1a1319dd}
+.bridal-zoom img{display:block;max-width:100%;max-height:90vh;max-height:90svh;object-fit:contain}
+.bridal-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #a78996;color:#fff;background:#321c2bd9;font-size:24px}
+@media(max-width:610px){.bridal-stage{aspect-ratio:1.52}.bridal-cover{width:57%}}
+@media(orientation:landscape) and (max-height:560px){.bridal-stage{max-height:56svh}.bridal-top{padding-block:3px}.bridal-intro{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.bridal-spread .bridal-leaf{animation:none!important}}

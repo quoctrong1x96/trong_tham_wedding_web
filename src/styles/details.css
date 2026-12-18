@@ -123,3 +123,6 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}.details-header{position:sti
 .wish-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
 #more-wishes[hidden] { display: none; }
 .wishes-panel .wish-entry:focus { outline: 2px solid var(--sage); outline-offset: 4px; }
+
+.album-chapter-link{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:620px;margin:14px auto 4px;padding:13px 16px;background:#fff7f5!important;border-color:#caa9b4!important;color:#743d56!important}
+.album-chapter-link strong,.album-chapter-link small{display:block}.album-chapter-link strong{font:500 clamp(16px,3vw,23px) var(--serif);color:#193556}.album-chapter-link small{margin-top:5px;letter-spacing:.15em}

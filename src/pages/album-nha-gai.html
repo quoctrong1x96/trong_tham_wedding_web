@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2eb">
+<meta name="description" content="Album ảnh ngày cưới nhà gái của Trọng và Thắm, 06.12.2026.">
+<title>Album Nhà gái · Trọng &amp; Thắm</title>
+<link rel="stylesheet" href="assets/css/welcome.css"><link rel="stylesheet" href="assets/css/wedding-theme.css">
+<link rel="stylesheet" href="assets/css/bridal-book.css">
+<script src="assets/js/bridal-photos.js" defer></script><script src="assets/js/bridal-book.js" defer></script>
+</head><body class="bridal-page">
+<header class="bridal-top">
+  <a id="bridal-return" href="details.html?lang=vi#album" data-words="back">← Các album</a>
+  <span class="wordmark">TRỌNG <i class="heart-beat" aria-hidden="true">♥</i> THẮM</span>
+</header>
+<main class="bridal-main">
+  <p class="bridal-date"><time datetime="2026-12-06">06 · 12 · 2026</time></p>
+  <h1 data-words="title">Ngày cưới Nhà gái</h1>
+  <p class="bridal-intro" data-words="intro">Một ngày để nhớ, hai trang ảnh mỗi lần lật.</p>
+  <section class="bridal-book" id="bridal-book" aria-label="Album Nhà gái">
+    <div class="bridal-stage" id="bridal-stage">
+      <button class="bridal-cover" id="bridal-cover" type="button" disabled>
+        <span class="bridal-cover-mark" aria-hidden="true">T ♥ T</span>
+        <span data-words="cover">Album Nhà gái</span><small data-words="open">Mở album →</small>
+      </button>
+      <div class="bridal-spread" id="bridal-spread" hidden>
+        <button class="bridal-leaf" data-side="0" type="button"><img draggable="false" alt=""><span class="bridal-folio"></span></button>
+        <button class="bridal-leaf" data-side="1" type="button"><img draggable="false" alt=""><span class="bridal-folio"></span></button>
+      </div>
+    </div>
+    <div class="bridal-controls">
+      <button class="outline-link" id="bridal-prev" type="button" aria-controls="bridal-spread" disabled data-words="prev">← Trang trước</button>
+      <output aria-live="polite" id="bridal-index"></output>
+      <button class="outline-link" id="bridal-next" type="button" aria-controls="bridal-spread" disabled data-words="next">Trang tiếp →</button>
+    </div>
+    <p class="bridal-help" data-words="tip">Vuốt ngang để lật. Chạm vào ảnh để xem lớn.</p>
+  </section>
+  <noscript><p>Bật JavaScript để lật album.</p></noscript>
+</main>
+<dialog id="bridal-zoom" class="bridal-zoom" aria-label="Xem ảnh lớn"><form method="dialog"><button class="bridal-close" aria-label="Đóng">×</button></form><img alt=""></dialog>
+</body></html>

@@ -1,5 +1,6 @@
 window.WEDDING_COPY = {
   vi: {
+    brideBookTitle: "Ngày cưới Nhà gái", brideBookAction: "Xem album →",
     wishOpen: "Mở sổ lời chúc",
     wishPage: "Trang {page} / {total}",
     wishTotal: "{count} lời chúc",
@@ -30,6 +31,7 @@ window.WEDDING_COPY = {
     wishesTitle: 'Gửi chúng mình một lời thương.', wishesIntro: 'Lời chúc của bạn sẽ xuất hiện công khai trong sổ lưu niệm.', name: 'Tên của bạn', message: 'Lời chúc', namePlaceholder: 'Chúng mình gọi bạn là gì?', messagePlaceholder: 'Một lời chúc cho hành trình mới…', sendWish: 'Gửi lời chúc ♡', loadingWishes: 'Đang mở sổ lưu niệm…', emptyWishes: 'Hãy là người đầu tiên gửi một lời chúc nhé ♡', wishSaved: 'Đã lưu lời chúc. Cảm ơn bạn thật nhiều ♡', wishError: 'Chưa gửi được lời chúc. Nội dung vẫn ở đây để bạn thử lại.', wishesOffline: 'Sổ lời chúc chưa kết nối. Chúng mình chưa nhận được lời chúc mới.', refresh: 'Tải lại lời chúc', invalidName: 'Bạn nhập tên trước khi tiếp tục nhé. / Please enter your name. / 請先填寫姓名。',
   },
   en: {
+    brideBookTitle: "The bride’s wedding day", brideBookAction: "View album →",
     wishOpen: "Open the guestbook",
     wishPage: "Spread {page} of {total}",
     wishTotal: "{count} wishes",
@@ -60,6 +62,7 @@ window.WEDDING_COPY = {
     wishesTitle: 'Leave a little love.', wishesIntro: 'Your name and message will appear publicly in our guestbook.', name: 'Your name', message: 'Your wish', namePlaceholder: 'What should we call you?', messagePlaceholder: 'A wish for our new adventure…', sendWish: 'Send a wish ♡', loadingWishes: 'Opening our guestbook…', emptyWishes: 'Be the first to leave a little love ♡', wishSaved: 'Your wish is saved. Thank you so much ♡', wishError: 'Your wish was not sent. Your message is kept here so you can retry.', wishesOffline: 'Our guestbook is not connected yet. New wishes have not been received.', refresh: 'Refresh wishes', invalidName: 'Please enter your name.',
   },
   'zh-TW': {
+    brideBookTitle: "女方婚禮", brideBookAction: "查看相簿 →",
     wishOpen: "打開祝福留言簿",
     wishPage: "第 {page} 頁，共 {total} 頁",
     wishTotal: "共 {count} 則祝福",

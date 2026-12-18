@@ -12,6 +12,7 @@
   function render() {
     document.documentElement.lang = lang; document.getElementById('details-language').value = lang;
     document.querySelectorAll('[data-copy]').forEach(element => { element.textContent = c()[element.dataset.copy]; });
+    document.getElementById('bridal-book-link').href = `album-nha-gai.html?lang=${encodeURIComponent(lang)}`;
     document.getElementById('memories-home').href = `index.html?lang=${encodeURIComponent(lang)}`;
     document.getElementById('wish-name').placeholder = c().namePlaceholder;
     document.getElementById('wish-message').placeholder = c().messagePlaceholder;
